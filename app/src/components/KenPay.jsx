@@ -7,7 +7,7 @@ export function KenPay() {
     <section className="section wrap" id="kenpay" data-zone="KenPay">
       <div className="section-head">
         <p className="kicker">Now · DeerX · Jan 2026 – Present</p>
-        <SplitHeading parts={[{ t: "KenPay," }, { t: "end to end", em: true }]} />
+        <SplitHeading parts={[{ t: "KenPay" }]} />
         <Reveal as="p" className="section-sub">
           A US points wallet and payments platform. I set up its production architecture on AWS and built much of the payments
           backend. <a className="inline-link" href="https://kenpay.co" target="_blank" rel="noopener noreferrer">Visit kenpay.co ↗</a>

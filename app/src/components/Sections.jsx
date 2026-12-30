@@ -3,9 +3,9 @@ import {
   AnimatePresence, motion, useAnimationFrame, useMotionValue, useReducedMotion, useScroll, useSpring,
   useTransform, useVelocity,
 } from "framer-motion";
-import { about, community, education, experience, facts, marquee, person, projects, skills } from "../data.js";
+import { community, education, experience, marquee, person, projects, skills } from "../data.js";
 import { WaterShader } from "./Effects.jsx";
-import { ArrowIcon, CountUp, Magnetic, Reveal, SplitHeading, ease, finePointer, scrollToId } from "./Ui.jsx";
+import { ArrowIcon, Magnetic, Reveal, SplitHeading, ease, finePointer, scrollToId } from "./Ui.jsx";
 
 /* ── Hero ──────────────────────────────────────────────────────────────── */
 function Letters({ text, start, delay = 0, className }) {
@@ -45,9 +45,6 @@ export function Hero({ ready }) {
       <div className="rays" aria-hidden="true"><i /><i /><i /><i /><i /></div>
 
       <motion.div className="wrap hero-inner" style={reduce ? undefined : { opacity: fade }}>
-        <motion.p className="eyebrow" {...fadeIn(0.1)}>
-          <span className="pulse" aria-hidden="true" /> Open to senior backend roles
-        </motion.p>
 
         <motion.h1 className="hero-title" aria-label="Sita Neupane" style={reduce ? undefined : { y: titleY }}>
           <span className="line"><Letters text="Sita" start={ready} /></span>
@@ -57,9 +54,8 @@ export function Hero({ ready }) {
         <div className="hero-bottom">
           <motion.div className="hero-copy" {...fadeIn(0.6)}>
             <p className="lede">
-              Senior backend engineer for <b>automotive</b> and <b>fintech</b> platforms. Parts catalogs, dealer integrations,
-              payments, ledgers and the AWS they run on. Now building payments at{" "}
-              <a href="https://deerx.io" target="_blank" rel="noopener noreferrer">DeerX</a>.
+              Senior software developer with <b>8+ years</b> of Ruby on Rails and <b>4+ years</b> of Node.js, working across
+              automotive, fintech, warehousing, healthcare and more.
             </p>
             <div className="cta">
               <Magnetic>
@@ -92,7 +88,7 @@ export function Hero({ ready }) {
         </div>
       </motion.div>
 
-      <a className="dive" href="#about" onClick={(e) => { e.preventDefault(); scrollToId("about"); }} aria-label="Scroll to the about section">
+      <a className="dive" href="#domains" onClick={(e) => { e.preventDefault(); scrollToId("domains"); }} aria-label="Scroll to the domains section">
         <span>Dive in</span>
         <i aria-hidden="true" />
       </a>
@@ -142,37 +138,6 @@ export function Marquee() {
     <div className="marquee" aria-label="Technologies I use">
       <MarqueeRow items={marquee} base={-1.6} />
     </div>
-  );
-}
-
-/* ── About: the paragraph lights up word by word ───────────────────────── */
-function LitWord({ word, range, progress }) {
-  const opacity = useTransform(progress, range, [0.16, 1]);
-  return <motion.span style={{ opacity }}>{word} </motion.span>;
-}
-
-export function About() {
-  const ref = useRef(null);
-  const reduce = useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.85", "end 0.5"] });
-  const words = about.split(" ");
-  return (
-    <section className="wrap statement" id="about" data-zone="Shallows">
-      <p className="kicker">About</p>
-      <p ref={ref} className="lit">
-        {reduce
-          ? about
-          : words.map((w, i) => <LitWord key={i} word={w} progress={scrollYProgress} range={[i / words.length, (i + 1) / words.length]} />)}
-      </p>
-      <div className="facts">
-        {facts.map((f, i) => (
-          <Reveal key={f.label} className="fact" delay={i * 0.08}>
-            <strong><CountUp value={f.value} prefix={f.prefix} suffix={f.suffix} /></strong>
-            <span>{f.label}</span>
-          </Reveal>
-        ))}
-      </div>
-    </section>
   );
 }
 
@@ -339,7 +304,7 @@ export function Contact() {
     <section className="contact" id="contact" data-zone="Seabed">
       <div className="wrap contact-inner">
         <p className="kicker kicker-center">Contact</p>
-        <SplitHeading className="contact-title" parts={[{ t: "Let's make" }, { t: "waves.", em: true }]} />
+        <SplitHeading className="contact-title" parts={[{ t: "Let's" }, { t: "connect.", em: true }]} />
         <Reveal as="p" className="contact-copy">
           Open to senior backend, Rails, Node.js and platform roles, especially in automotive or fintech. Remote or on-site.
         </Reveal>

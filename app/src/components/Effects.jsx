@@ -1,7 +1,6 @@
 import { useContext, useEffect, useRef, useState } from "react";
 import { animate, motion, useMotionValue, useMotionValueEvent, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
 import { ThemeContext } from "../theme.js";
-import { finePointer } from "./Ui.jsx";
 
 /* ── Intro: water rises through the name ───────────────────────────────── */
 export function Loader({ onDone }) {
@@ -97,8 +96,8 @@ void main() {
 }`;
 
 const PALETTE = {
-  dark: { top: [0.23, 0.12, 0.43], bottom: [0.078, 0.043, 0.14], light: [0.95, 0.86, 1.0] },
-  light: { top: [0.86, 0.78, 1.0], bottom: [0.97, 0.955, 1.0], light: [1.0, 1.0, 1.0] },
+  dark: { top: [0.29, 0.13, 0.21], bottom: [0.11, 0.067, 0.09], light: [1.0, 0.88, 0.94] },
+  light: { top: [0.96, 0.79, 0.87], bottom: [0.99, 0.94, 0.945], light: [1.0, 1.0, 1.0] },
 };
 
 export function WaterShader() {
@@ -227,9 +226,9 @@ export function Bubbles() {
       if (!document.hidden) {
         ctx.clearRect(0, 0, W, H);
         const light = themeRef.current === "light";
-        const violet = light ? "rgba(124,58,237,0.32)" : "rgba(200,170,255,0.3)";
-        const pink = light ? "rgba(219,39,119,0.3)" : "rgba(255,122,198,0.3)";
-        const shine = light ? "rgba(255,255,255,0.85)" : "rgba(243,232,255,0.55)";
+        const violet = light ? "rgba(184,72,127,0.3)" : "rgba(240,170,205,0.3)";
+        const pink = light ? "rgba(231,155,196,0.45)" : "rgba(255,200,225,0.3)";
+        const shine = light ? "rgba(255,255,255,0.85)" : "rgba(255,240,246,0.55)";
         for (let i = 0; i < list.length; i++) {
           const b = list[i];
           b.y -= b.v; b.a += 0.02 * b.s;
@@ -249,47 +248,6 @@ export function Bubbles() {
     return () => { cancelAnimationFrame(raf); window.removeEventListener("resize", size); };
   }, [reduce]);
   return <canvas ref={ref} className="bubbles" aria-hidden="true" />;
-}
-
-/* ── Bubble cursor ─────────────────────────────────────────────────────── */
-export function Cursor() {
-  const reduce = useReducedMotion();
-  const x = useMotionValue(-100);
-  const y = useMotionValue(-100);
-  const rx = useSpring(x, { stiffness: 420, damping: 34, mass: 0.6 });
-  const ry = useSpring(y, { stiffness: 420, damping: 34, mass: 0.6 });
-  const [mode, setMode] = useState({ kind: "", label: "" });
-  const enabled = finePointer && !reduce;
-
-  useEffect(() => {
-    if (!enabled) return;
-    document.documentElement.classList.add("has-cursor");
-    const move = (e) => { x.set(e.clientX); y.set(e.clientY); };
-    const over = (e) => {
-      const tagged = e.target.closest("[data-cursor]");
-      if (tagged) { setMode({ kind: "view", label: tagged.dataset.cursor }); return; }
-      setMode({ kind: e.target.closest("a, button") ? "link" : "", label: "" });
-    };
-    const leave = () => { x.set(-100); y.set(-100); };
-    window.addEventListener("pointermove", move, { passive: true });
-    document.addEventListener("pointerover", over);
-    document.addEventListener("pointerleave", leave);
-    return () => {
-      document.documentElement.classList.remove("has-cursor");
-      window.removeEventListener("pointermove", move);
-      document.removeEventListener("pointerover", over);
-      document.removeEventListener("pointerleave", leave);
-    };
-  }, [enabled, x, y]);
-
-  if (!enabled) return null;
-  return (
-    <div className={`cursor ${mode.kind ? `is-${mode.kind}` : ""}`} aria-hidden="true">
-      <motion.span className="cursor-ring" style={{ x: rx, y: ry }} />
-      <motion.span className="cursor-dot" style={{ x, y }} />
-      <motion.span className="cursor-label" style={{ x: rx, y: ry }}>{mode.label}</motion.span>
-    </div>
-  );
 }
 
 /* ── Depth gauge and the darkening as you dive ─────────────────────────── */

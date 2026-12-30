@@ -20,7 +20,7 @@ export function Domains() {
     <section className="section wrap" id="domains" data-zone="Domains">
       <div className="section-head">
         <p className="kicker">Domain knowledge</p>
-        <SplitHeading parts={[{ t: "Two industries," }, { t: "known deeply", em: true }]} />
+        <SplitHeading parts={[{ t: "Domain" }, { t: "specialization", em: true }]} />
         <Reveal as="p" className="section-sub">Code is easier when you understand the business. These are the two I know from the inside.</Reveal>
       </div>
 

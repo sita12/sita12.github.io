@@ -6,7 +6,7 @@ export function HelloParts() {
     <section className="section wrap" id="helloparts" data-zone="HelloParts">
       <div className="section-head">
         <p className="kicker">Gogroup · Nov 2022 – Oct 2025</p>
-        <SplitHeading parts={[{ t: "HelloParts," }, { t: "VIN to delivery", em: true }]} />
+        <SplitHeading parts={[{ t: "HelloParts" }]} />
         <Reveal as="p" className="section-sub">
           A parts catalog and ordering platform connecting workshops, DMS systems, insurance partners and more than 20 dealers.{" "}
           <a className="inline-link" href="https://helloparts.com/" target="_blank" rel="noopener noreferrer">Visit helloparts.com ↗</a>

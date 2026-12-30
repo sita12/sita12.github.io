@@ -23,16 +23,6 @@ export const marquee = [
   "SNS · SQS", "Lambda", "Stripe", "PayPal", "Pusher", "Redis", "Docker",
 ];
 
-export const about =
-  "7+ years of backend work, mostly Ruby on Rails and Node.js. Three of them inside the automotive parts trade, where a VIN, a part number and a dealer's stock file have to agree. Now fintech, where every cent has to land in the right ledger account. I like the parts of a system where orders and money change hands, and I take them from the schema to production on AWS.";
-
-export const facts = [
-  { value: 7, suffix: "+ years", label: "building backends" },
-  { value: 6, suffix: "M+", label: "parts in the HelloParts catalog" },
-  { value: 20, suffix: "+", label: "dealer integrations" },
-  { value: 4, prefix: "8 h → ", suffix: " min", label: "catalogue import after moving it to Lambda" },
-];
-
 export const domains = {
   automotive: {
     title: "Automotive",

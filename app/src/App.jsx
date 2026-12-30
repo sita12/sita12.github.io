@@ -2,9 +2,9 @@ import { useCallback, useEffect, useState } from "react";
 import { AnimatePresence, LayoutGroup, MotionConfig, useReducedMotion } from "framer-motion";
 import Lenis from "lenis";
 import { ThemeContext, useTheme } from "./theme.js";
-import { Bubbles, Cursor, Depth, Loader } from "./components/Effects.jsx";
+import { Bubbles, Depth, Loader } from "./components/Effects.jsx";
 import { Nav } from "./components/Nav.jsx";
-import { About, Contact, Education, Experience, Hero, Marquee, Skills, Work } from "./components/Sections.jsx";
+import { Contact, Education, Experience, Hero, Marquee, Skills, Work } from "./components/Sections.jsx";
 import { Domains } from "./components/Domains.jsx";
 import { KenPay } from "./components/KenPay.jsx";
 import { HelloParts } from "./components/HelloParts.jsx";
@@ -42,12 +42,10 @@ export default function App() {
           <AnimatePresence>{!loaded && <Loader key="loader" onDone={done} />}</AnimatePresence>
           <Depth />
           <Bubbles />
-          <Cursor />
           <Nav theme={theme} onToggleTheme={toggleTheme} />
           <main id="main">
             <Hero ready={loaded} />
             <Marquee />
-            <About />
             <Domains />
             <KenPay />
             <HelloParts />
