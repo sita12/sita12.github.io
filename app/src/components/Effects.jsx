@@ -97,8 +97,8 @@ void main() {
 }`;
 
 const PALETTE = {
-  dark: { top: [0.05, 0.3, 0.42], bottom: [0.012, 0.078, 0.13], light: [0.84, 0.98, 1.0] },
-  light: { top: [0.55, 0.86, 0.91], bottom: [0.92, 0.97, 0.98], light: [1.0, 1.0, 1.0] },
+  dark: { top: [0.23, 0.12, 0.43], bottom: [0.078, 0.043, 0.14], light: [0.95, 0.86, 1.0] },
+  light: { top: [0.86, 0.78, 1.0], bottom: [0.97, 0.955, 1.0], light: [1.0, 1.0, 1.0] },
 };
 
 export function WaterShader() {
@@ -227,15 +227,16 @@ export function Bubbles() {
       if (!document.hidden) {
         ctx.clearRect(0, 0, W, H);
         const light = themeRef.current === "light";
-        const stroke = light ? "rgba(10,127,138,0.32)" : "rgba(150,232,240,0.28)";
-        const shine = light ? "rgba(255,255,255,0.85)" : "rgba(214,251,255,0.55)";
+        const violet = light ? "rgba(124,58,237,0.32)" : "rgba(200,170,255,0.3)";
+        const pink = light ? "rgba(219,39,119,0.3)" : "rgba(255,122,198,0.3)";
+        const shine = light ? "rgba(255,255,255,0.85)" : "rgba(243,232,255,0.55)";
         for (let i = 0; i < list.length; i++) {
           const b = list[i];
           b.y -= b.v; b.a += 0.02 * b.s;
           const x = b.x + Math.sin(b.a) * 6 * b.s;
           if (b.y < -20) list[i] = make(false);
           ctx.beginPath(); ctx.arc(x, b.y, b.r, 0, Math.PI * 2);
-          ctx.strokeStyle = stroke; ctx.lineWidth = 1; ctx.stroke();
+          ctx.strokeStyle = i % 3 ? violet : pink; ctx.lineWidth = 1; ctx.stroke();
           ctx.beginPath(); ctx.arc(x - b.r * 0.35, b.y - b.r * 0.35, b.r * 0.28, 0, Math.PI * 2);
           ctx.fillStyle = shine; ctx.fill();
         }

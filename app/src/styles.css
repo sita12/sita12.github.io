@@ -1,25 +1,25 @@
 /* ═══════════════════════════════════════════════════════════════════════
-   Sita Neupane — water theme. Deep sea (dark) and lagoon (light).
+   Sita Neupane — playful purple theme, light and dark.
    The page is a dive: it gets deeper as you scroll.
    ═══════════════════════════════════════════════════════════════════════ */
 
 :root {
-  --bg: #031421;
-  --surface: rgba(12, 44, 66, 0.5);
-  --surface-2: rgba(3, 20, 33, 0.55);
-  --line: rgba(140, 220, 235, 0.16);
-  --line-strong: rgba(140, 220, 235, 0.32);
-  --ink: #e9f8ff;
-  --text: #b8d0de;
-  --muted: #86a6b8;
-  --aqua: #5ee6e0;
-  --sky: #45b6ff;
-  --foam: #d6fbff;
-  --on-aqua: #022028;
-  --abyss: #01070d;
+  --bg: #140b24;
+  --surface: rgba(40, 22, 70, 0.55);
+  --surface-2: rgba(20, 11, 36, 0.6);
+  --line: rgba(200, 170, 255, 0.16);
+  --line-strong: rgba(200, 170, 255, 0.32);
+  --ink: #f6f0ff;
+  --text: #d3c8e8;
+  --muted: #a797c4;
+  --aqua: #b48cff;
+  --sky: #ff7ac6;
+  --foam: #f3e8ff;
+  --on-aqua: #1a0b33;
+  --abyss: #07030f;
   --warn: #ffc46b;
-  --hero-fallback: linear-gradient(180deg, #0b4a66, #031421);
-  --shadow: 0 24px 70px rgba(0, 8, 16, 0.5);
+  --hero-fallback: linear-gradient(180deg, #3b1f6e, #140b24);
+  --shadow: 0 24px 70px rgba(8, 3, 20, 0.5);
   --radius: 22px;
   --serif: "Instrument Serif", Georgia, serif;
   --sans: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -29,22 +29,22 @@
 }
 
 :root[data-theme="light"] {
-  --bg: #eaf8fb;
-  --surface: rgba(255, 255, 255, 0.62);
-  --surface-2: rgba(255, 255, 255, 0.7);
-  --line: rgba(6, 70, 96, 0.14);
-  --line-strong: rgba(6, 70, 96, 0.3);
-  --ink: #04263a;
-  --text: #234a5e;
-  --muted: #4a6d80;
-  --aqua: #0a7f8a;
-  --sky: #0b68b8;
+  --bg: #f8f4ff;
+  --surface: rgba(255, 255, 255, 0.7);
+  --surface-2: rgba(255, 255, 255, 0.78);
+  --line: rgba(76, 29, 149, 0.14);
+  --line-strong: rgba(76, 29, 149, 0.3);
+  --ink: #2a1150;
+  --text: #4a3a66;
+  --muted: #6b5c86;
+  --aqua: #7c3aed;
+  --sky: #db2777;
   --foam: #ffffff;
   --on-aqua: #ffffff;
-  --abyss: #a8d8e4;
+  --abyss: #e9dcff;
   --warn: #a15c00;
-  --hero-fallback: linear-gradient(180deg, #8fdbe8, #eaf8fb);
-  --shadow: 0 20px 50px rgba(6, 60, 90, 0.12);
+  --hero-fallback: linear-gradient(180deg, #e2d0ff, #f8f4ff);
+  --shadow: 0 20px 50px rgba(76, 29, 149, 0.12);
   color-scheme: light;
 }
 
@@ -96,13 +96,13 @@ main { position: relative; z-index: 1; }
 /* ── Intro ──────────────────────────────────────────────────────────────── */
 .loader {
   position: fixed; inset: 0; z-index: 900; display: grid; place-items: center; align-content: center; gap: 8px;
-  background: radial-gradient(circle at 50% 40%, #0a3550, #020c14 70%);
+  background: radial-gradient(circle at 50% 40%, #3b1f6e, #0d0619 70%);
 }
 .loader-word { width: min(560px, 82vw); height: auto; overflow: visible; }
 .loader-word text { font-family: var(--serif); font-size: 170px; font-style: italic; }
-.loader-outline { fill: none; stroke: rgba(214, 251, 255, 0.4); stroke-width: 1.2; }
-.loader-water { fill: #5ee6e0; animation: wave-x 1.6s linear infinite; }
-.loader-count { font: 500 13px var(--mono); letter-spacing: 0.2em; color: rgba(214, 251, 255, 0.75); font-variant-numeric: tabular-nums; }
+.loader-outline { fill: none; stroke: rgba(243, 232, 255, 0.4); stroke-width: 1.2; }
+.loader-water { fill: #b48cff; animation: wave-x 1.6s linear infinite; }
+.loader-count { font: 500 13px var(--mono); letter-spacing: 0.2em; color: rgba(243, 232, 255, 0.75); font-variant-numeric: tabular-nums; }
 @keyframes wave-x { to { transform: translateX(-300px); } }
 
 /* ── Cursor ─────────────────────────────────────────────────────────────── */
@@ -548,3 +548,13 @@ a.card:hover .visit .icon { transform: rotate(45deg); }
   .footer { flex-direction: column; }
   .brand span { display: none; }
 }
+
+/* ── KenPay stack ───────────────────────────────────────────────────────── */
+.stack-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.stack { padding: 26px; display: flex; flex-direction: column; gap: 8px; }
+.stack h3 { font-family: var(--serif); font-weight: 400; font-size: 34px; line-height: 1; }
+.stack-note { font-size: 15px; color: var(--muted); margin-bottom: 8px; }
+@media (max-width: 860px) { .stack-grid { grid-template-columns: 1fr; } }
+
+/* Light theme: keep the name gradient readable (no white stops). */
+:root[data-theme="light"] .hero-title em .char { background-image: linear-gradient(100deg, #7c3aed 0%, #db2777 40%, #9333ea 70%, #7c3aed 100%); }

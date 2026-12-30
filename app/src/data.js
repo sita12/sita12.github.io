@@ -57,68 +57,11 @@ export const domains = {
   also: ["Warehousing and CRM", "Healthcare apps", "Outdoor and travel apps", "Enterprise events", "A/B testing"],
 };
 
-// Sample VIN typed into the price-request demo. Made up for illustration.
-export const vin = { sample: "WDD2050421F123456" };
-
-export const arch = {
-  columns: [
-    { title: "Internet", nodes: [
-      { id: "users", name: "Customers and vendors", sub: "user app" },
-      { id: "admins", name: "Admins", sub: "admin panel" },
-      { id: "providers", name: "Stripe · PayPal · Telegram", sub: "payment providers", tone: "sky" },
-    ] },
-    { title: "Public subnets", nodes: [
-      { id: "alb", name: "Application Load Balancer", sub: "HTTPS · host-based routing for kenpay.co", tone: "key" },
-    ] },
-    { title: "Private subnets · ECS Fargate", code: "dpay-prod", wide: true, nodes: [
-      { id: "userapi", name: "user-api", mono: true },
-      { id: "payapi", name: "payment-api", mono: true },
-      { id: "adminapi", name: "admin-api", mono: true },
-      { id: "worker", name: "payment worker", sub: "pg-boss jobs", mono: true },
-      { id: "recon", name: "reconciliation", mono: true },
-      { id: "fe", name: "user app · admin app", mono: true },
-    ] },
-    { title: "Data and platform", nodes: [
-      { id: "rds", name: "RDS PostgreSQL", sub: "a database per service · bastion", tone: "key" },
-      { id: "s3", name: "S3", sub: "documents and KYC files" },
-      { id: "secrets", name: "Secrets Manager · IAM", sub: "injected into tasks" },
-      { id: "cw", name: "CloudWatch · Budgets", sub: "logs and cost tracking" },
-    ] },
-  ],
-  infra: [
-    ["Microservices on", "ECS Fargate", ": three APIs, a payment worker, a reconciliation service and two frontends."],
-    ["A custom", "VPC", " with services and the database in private subnets."],
-    ["An", "Application Load Balancer", " with HTTPS and host-based routing for kenpay.co."],
-    ["", "RDS PostgreSQL", " with a database per service, and a bastion host for admin access."],
-    ["Images on", "ECR", " with a deploy script, versioned task definitions and rolling deployments."],
-    ["Secrets in", "Secrets Manager", ", IAM task roles, a private S3 bucket for KYC files, CloudWatch logs and Budgets."],
-    ["Cost work:", "right-sized", " Fargate tasks, removed an unused RDS instance and stopped idle services."],
-  ],
-  payments: [
-    ["", "Stripe and PayPal", " top-ups and payment links, with verified webhooks processed by a worker through pg-boss."],
-    ["A", "double-entry ledger", ", including processor fees through a clearing account, reviewed with a chartered accountant."],
-    ["", "Idempotent", " processing: duplicate webhook protection, idempotency keys and row locks against double spending."],
-    ["", "Scheduled jobs", " for webhook sweeps, stale payments, fee backfills, payout sync and reconciliation."],
-    ["Point transfers with commission,", "PayPal Payouts", " withdrawals with eligibility rules, KYC review and Telegram alerts."],
-    ["Security:", "JWT sessions", ", Cloudflare Turnstile, role-based access and usernames instead of emails."],
-  ],
-};
-
-export const hpSteps = [
-  { n: 1, h: "DMS", p: "sends a VIN and part numbers" },
-  { n: 2, h: "VIN check", p: "brand found, parts validated" },
-  { n: 3, h: "SNS topic", p: "request published" },
-  { n: 4, h: "SQS queue", p: "decoupled, retried" },
-  { n: 5, h: "Price and stock consumer", p: "API dealers live, catalogue dealers from the DB" },
-  { n: 6, h: "Pusher", p: "workshop sees prices instantly" },
-];
-
-// Illustration of what a workshop sees. Dealers and prices are made up.
-export const hpResults = [
-  { dealer: "Dealer A", kind: "API", part: "Brake pads, front", type: "Genuine", price: "€84.90", stock: "In stock" },
-  { dealer: "Dealer B", kind: "Catalogue", part: "Brake pads, front", type: "Aftermarket", price: "€52.40", stock: "In stock" },
-  { dealer: "Dealer C", kind: "API", part: "Brake pads, front", type: "Genuine", price: "€88.10", stock: "2 days" },
-  { dealer: "Dealer D", kind: "Catalogue", part: "Brake pads, front", type: "OEM", price: "€79.00", stock: "Low stock" },
+// What KenPay runs on: services only, a few words each.
+export const kenpayStack = [
+  { h: "AWS", note: "Production infrastructure", items: ["ECS Fargate", "ECR", "VPC", "Load Balancer", "RDS PostgreSQL", "S3", "Secrets Manager", "CloudWatch"] },
+  { h: "Payments", note: "Top-ups, payment links and payouts", items: ["Stripe", "PayPal", "Double-entry ledger", "Reconciliation"] },
+  { h: "Backend", note: "APIs, worker and background jobs", items: ["NestJS", "TypeScript", "PostgreSQL", "pg-boss", "Docker", "Telegram Bot API"] },
 ];
 
 export const hpCards = [
