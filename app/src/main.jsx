@@ -1,10 +1,10 @@
-import React from "react";
-import { createRoot } from "react-dom/client";
+import { StrictMode } from "react";
+import { createRoot, hydrateRoot } from "react-dom/client";
 import App from "./App.jsx";
 import "./styles.css";
 
-createRoot(document.getElementById("root")).render(
-  <React.StrictMode>
-    <App />
-  </React.StrictMode>,
-);
+const root = document.getElementById("root");
+const app = <StrictMode><App /></StrictMode>;
+// The build pre-renders the page into #root; hydrate it so the HTML is reused.
+if (root.hasChildNodes()) hydrateRoot(root, app);
+else createRoot(root).render(app);
