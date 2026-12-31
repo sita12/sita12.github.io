@@ -1342,3 +1342,17 @@ body:has(.bloom-layer) .nav { opacity: 0; pointer-events: none; transition: opac
 :root:not([data-theme="light"]) .sg-hub h3 { background: none; }
 /* Dark mode: the hubs stay light pink, so their group names use the deep plum text */
 :root:not([data-theme="light"]) .sg-hub h3 { color: var(--on-aqua); }
+/* Phones: each domain is its own card, so its View button clearly belongs to it */
+@media (max-width: 760px) {
+  .dom-tl { gap: 26px; }
+  .dom-item, .dom-item.rev {
+    padding: 14px 14px 22px; border-radius: 30px; gap: 16px;
+    background: color-mix(in srgb, #fff 55%, transparent); border: 1px solid var(--line); box-shadow: var(--shadow);
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  }
+  :root:not([data-theme="light"]) .dom-item { background: color-mix(in srgb, var(--bg) 70%, var(--aqua) 6%); }
+  .dom-item .tl-arrow { display: none; }
+  .dom-media { width: 100%; }
+  .dom-media img { border-radius: 22px; aspect-ratio: 16 / 11; height: auto; }
+  .dom-media { aspect-ratio: auto; }
+}
