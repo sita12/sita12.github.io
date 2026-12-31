@@ -11,8 +11,9 @@ export const person = {
 
 export const nav = [
   { id: "domains", label: "Domains" },
-  { id: "projects", label: "Projects" },
   { id: "experience", label: "Experience" },
+  { id: "work", label: "Projects" },
+  { id: "skills", label: "Skills" },
   { id: "contact", label: "Contact" },
 ]
 
@@ -28,8 +29,8 @@ export const domainFlowers = [
     id: "automotive",
     title: "Automotive",
     where: "Gogroup · HelloParts",
-    image: "/domains/automotive.jpg",
-    alt: "Close-up of a modern car headlight",
+    image: "/domains/automotive.webp",
+    alt: "A see-through car showing its engine, with brake discs, gears and other parts laid out beside it",
     summary: "A parts catalog and ordering platform connecting workshops, DMS systems, insurance partners and more than 20 dealers.",
     points: [
       "Decoding the brand from a VIN and checking that requested part numbers really fit that vehicle.",
@@ -44,8 +45,8 @@ export const domainFlowers = [
     id: "fintech",
     title: "Fintech",
     where: "DeerX · KenPay",
-    image: "/domains/fintech.jpg",
-    alt: "Hands holding a phone with a banking app open",
+    image: "/domains/fintech.webp",
+    alt: "A payment card sending money into a wallet on a phone",
     summary: "A US points wallet and payments platform: card and PayPal top-ups, payment links, wallet transfers and vendor payouts.",
     points: [
       "A double-entry ledger where debits always equal credits, reviewed with a chartered accountant.",
@@ -60,8 +61,8 @@ export const domainFlowers = [
     id: "warehousing",
     title: "Warehousing",
     where: "Gogroup · Warehousing1",
-    image: "/domains/warehousing.jpg",
-    alt: "A tall automated warehouse aisle with stacked shelving",
+    image: "/domains/warehousing.webp",
+    alt: "A warehouse with robots moving boxes and live dashboards above the shelves",
     summary: "A platform that matches customers with partner warehouses, with separate customer and partner platforms.",
     points: [
       "Integrated Pipedrive CRM with the customer and partner platforms.",
@@ -75,8 +76,8 @@ export const domainFlowers = [
     id: "healthcare",
     title: "Healthcare",
     where: "Kotuko · V-Care",
-    image: "/domains/healthcare.jpg",
-    alt: "A stethoscope on a white desk",
+    image: "/domains/healthcare.webp",
+    alt: "Hospitals connected by data links sharing lab tests, imaging, prescriptions and notes",
     summary: "A child health app that keeps a child's records and gives parents health suggestions.",
     points: [
       "Worked on the V-Care backend in Ruby on Rails and PostgreSQL.",

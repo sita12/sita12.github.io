@@ -18,7 +18,7 @@
     (function () {
       var t = null;
       try { t = localStorage.getItem("theme"); } catch (e) {}
-      if (!t) t = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+      if (!t) t = "light"; // light by default; a choice made with the toggle is remembered
       document.documentElement.dataset.theme = t;
     })();
   </script>

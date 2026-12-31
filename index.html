@@ -18,12 +18,12 @@
     (function () {
       var t = null;
       try { t = localStorage.getItem("theme"); } catch (e) {}
-      if (!t) t = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+      if (!t) t = "light"; // light by default; a choice made with the toggle is remembered
       document.documentElement.dataset.theme = t;
     })();
   </script>
-  <script type="module" crossorigin src="/assets/index-CpdRiX6q.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/index-DHNOgDWJ.css">
+  <script type="module" crossorigin src="/assets/index-DNgtXvuL.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-Di17X6Ag.css">
 </head>
 <body>
   <div id="root"></div>

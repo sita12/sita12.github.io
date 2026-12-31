@@ -5,8 +5,6 @@ import {
 } from "framer-motion";
 import { community, education, experience, marquee, person, projects, skills } from "../data.js";
 import { ArrowIcon, Magnetic, Reveal, SplitHeading, ease, finePointer, scrollToId } from "./Ui.jsx";
-import { ContactFlowers } from "./FlowerScene.jsx";
-import { contactFlowers } from "../scenes.js";
 
 /* ── Hero ──────────────────────────────────────────────────────────────── */
 function Letters({ text, start, delay = 0, className }) {
@@ -166,9 +164,9 @@ export function Contact() {
   return (
     <section className="contact" id="contact" data-zone="Garden">
       <div className="wrap contact-inner">
+        <img className="contact-flower" src="/tech/contact.webp" alt="" aria-hidden="true" />
         <p className="kicker kicker-center">Contact</p>
         <SplitHeading className="contact-title" parts={[{ t: "Let's" }, { t: "connect.", em: true }]} />
-        <ContactFlowers group={contactFlowers} />
         <Reveal className="mail-row" delay={0.1}>
           <Magnetic strength={0.15}>
             <a className="mail" href={`mailto:${person.email}`}>
@@ -184,6 +182,11 @@ export function Contact() {
             </AnimatePresence>
           </button>
         </Reveal>
+        <ul className="contact-links">
+          <li><Magnetic><a href={person.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a></Magnetic></li>
+          <li><Magnetic><a href={person.github} target="_blank" rel="noopener noreferrer">GitHub</a></Magnetic></li>
+          <li><Magnetic><a href={person.resume} download>Resume (PDF)</a></Magnetic></li>
+        </ul>
       </div>
       <footer className="wrap footer">
         <p>© {new Date().getFullYear()} Sita Neupane</p>

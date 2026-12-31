@@ -1,14 +1,14 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion, useAnimationFrame, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform, useVelocity } from "framer-motion";
-import { ArrowIcon, ease } from "./Ui.jsx";
+import { ArrowIcon, Preview, TapBadge, ease } from "./Ui.jsx";
 
 /*
   Big cut-out flowers with a title on each heart. Only the titles show; clicking a flower splits
   it into petals that bloom outwards, petals burst from the spot and the details open from there.
 */
 
-const PETAL = "M0 0 C 26 -22, 30 -70, 0 -96 C -30 -70, -26 -22, 0 0Z";
+const PETAL = "M0 -14 L26 -46 L0 -78 L-26 -46 Z M0 -54 L10 -46 L0 -38 L-10 -46 Z"; // a small data bit
 const N = 12; // petal slices per flower
 
 function Burst({ x, y }) {
@@ -444,18 +444,8 @@ export function FlowerScene({ scene }) {
   );
 }
 
-/* Contact: each flower is a way to reach you; tapping one blooms it and opens the link. */
-export function ContactFlowers({ group }) {
-  const garden = useGardenMotion();
-  return (
-    <div className="contact-garden">
-      <Cluster group={group} open={null} onOpen={() => {}} garden={garden} />
-    </div>
-  );
-}
-
-/* A hand-drawn arrow that draws itself from the company to its dates. */
-function Arrow({ dir }) {
+/* A hand-drawn arrow that draws itself from one thing to the next. */
+export function Arrow({ dir }) {
   return (
     <div className={`tl-arrow ${dir}`} aria-hidden="true">
       <svg viewBox="0 0 220 60" preserveAspectRatio="none">
@@ -485,9 +475,10 @@ export function Timeline({ companies }) {
   const narrow = useNarrow("(max-width: 760px)");
   return (
     <section className="scene tl-scene" id="experience" aria-label="Experience">
+      <img className="tl-visual" src="/tech/service-nodes.webp" alt="" aria-hidden="true" loading="lazy" />
       <SceneWord word="Journey" />
       <div className="scene-inner">
-        <SceneHead label="Experience" hint="Where I've worked, newest first. Tap a flower." />
+        <SceneHead label="Experience" hint="Where I've worked, newest first." />
         <ol className="tl" {...garden.handlers}>
           {companies.map((c, i) => {
             const rev = !narrow && i % 2 === 1;
@@ -512,6 +503,15 @@ export function Timeline({ companies }) {
                   </p>
                   <p className="tl-role">{c.role}</p>
                   {c.place && <p className="tl-place">{c.place}</p>}
+                  <button
+                    type="button"
+                    className="tl-preview"
+                    onClick={(e) => e.currentTarget.closest(".tl-row").querySelector(".fl-hit")?.click()}
+                    aria-label={`Open ${c.item.title}`}
+                    aria-haspopup="dialog"
+                  >
+                    <Preview text={c.item.summary} chips={c.item.chips} align={rev ? "right" : narrow ? "center" : "left"} />
+                  </button>
                 </motion.div>
               </li>
             );
@@ -560,7 +560,7 @@ function Orbit({ flowers }) {
 }
 
 /* The hero: your photo at the heart of the gerbera, flowers circling it, your name huge behind. */
-export function HeroFlower({ about, orbit = [] }) {
+export function HeroFlower({ about, orbit = [], decor = null }) {
   const { open, show, close } = useDetail();
   const reduce = useReducedMotion();
   const garden = useGardenMotion();
@@ -596,6 +596,7 @@ export function HeroFlower({ about, orbit = [] }) {
   return (
     <section ref={ref} className="hero-flower" id="top" aria-label="Introduction" {...garden.handlers}>
       <div className="hero-glow" aria-hidden="true" />
+      {decor}
       <div className="hero-giant" aria-hidden="true">
         <motion.span style={{ x: leftX }} initial={reduce ? false : { y: "60%", opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ type: "spring", stiffness: 70, damping: 12, delay: 0.3 }}>
           {first}
@@ -610,8 +611,8 @@ export function HeroFlower({ about, orbit = [] }) {
           <motion.div className="hero-gerbera-wrap" style={reduce ? undefined : { rotate: exitSpin }}>
             <motion.img
               className="hero-gerbera"
-              src="/flowers/gerbera.jpg"
-              alt="A pink gerbera in full bloom"
+              src="/tech/hero-mesh.webp"
+              alt="A radial network of connected services around the photo"
               initial={reduce ? false : { scale: 0.15, rotate: -220, opacity: 0 }}
               animate={{ scale: 1, rotate: 0, opacity: 1 }}
               transition={{ type: "spring", stiffness: 60, damping: 8, mass: 1.2, delay: 0.1, opacity: { duration: 0.4, delay: 0.1 } }}
@@ -631,6 +632,7 @@ export function HeroFlower({ about, orbit = [] }) {
           >
             <span className="spot-ring" aria-hidden="true" />
             <img src="/profile.jpeg" alt="" width="500" height="500" />
+            <TapBadge className="hero-badge" />
           </motion.button>
           <h1 className="hero-name">{reduce ? about.title : <BouncyText text={about.title} delay={1.15} />}</h1>
         </motion.div>

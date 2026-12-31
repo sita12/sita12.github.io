@@ -4,13 +4,13 @@ import { domainFlowers, education, experience, hpCards, kenpayStack, person, pro
 
 // Cut-out flower heads. hx/hy is the flower's heart (% of the image), where its title sits.
 const F = {
-  cosmos: { src: "/flowers/cosmos.webp", hx: 47, hy: 48, name: "A lavender cosmos" },
-  cosmosPink: { src: "/flowers/cosmos-pink.webp", hx: 47, hy: 48, name: "A pink cosmos" },
-  rose: { src: "/flowers/rose-pink.webp", hx: 51, hy: 47, name: "A pale pink garden rose" },
-  gerbera: { src: "/flowers/gerbera-yellow.webp", hx: 50, hy: 48, name: "A yellow gerbera" },
-  gerberaPeach: { src: "/flowers/gerbera-peach.webp", hx: 50, hy: 48, name: "A peach gerbera" },
-  ranunculus: { src: "/flowers/ranunculus.webp", hx: 53, hy: 45, name: "A coral ranunculus" },
-  ranunculusRose: { src: "/flowers/ranunculus-rose.webp", hx: 53, hy: 45, name: "A rose pink ranunculus" },
+  cosmos: { src: "/tech/co-deerx.webp", hx: 50, hy: 54, name: "An isometric payments platform: cloud, server, card, database, queue and phone wired to a hub" },
+  cosmosPink: { src: "/tech/co-microsoft.webp", hx: 50, hy: 54, name: "An isometric workspace: code window, server, database and analytics wired to a hub" },
+  rose: { src: "/tech/co-tai.webp", hx: 50, hy: 54, name: "An isometric GraphQL API: a graph, services, a database and code wired to a hub" },
+  gerbera: { src: "/tech/co-gogroup.webp", hx: 50, hy: 54, name: "Isometric microservices: servers, cloud, queue, database and analytics wired to a hub" },
+  gerberaPeach: { src: "/tech/contact.webp", hx: 50, hy: 54, name: "An isometric hub of connected services" },
+  ranunculus: { src: "/tech/co-kotuko.webp", hx: 50, hy: 54, name: "An isometric event platform: phones, server, notifications, queue and database wired to a hub" },
+  ranunculusRose: { src: "/tech/contact.webp", hx: 50, hy: 54, name: "An isometric hub of connected services" },
 };
 
 const domain = (id) => domainFlowers.find((d) => d.id === id);
@@ -61,19 +61,7 @@ const jobFlowers = [F.cosmos, F.gerbera, F.rose, F.ranunculus, F.cosmosPink];
 export const companies = experience.map((e, i) => job(e, jobFlowers[i % jobFlowers.length]));
 
 // Small flowers circling the hero flower.
-export const heroOrbit = [F.cosmos, F.gerbera, F.ranunculusRose, F.rose, F.cosmosPink, F.gerberaPeach];
-
-// Contact: each flower is a way to reach you.
-export const contactFlowers = {
-  h: 50,
-  mobile: { h: 100, spots: [{ x: 30, y: 28, size: 54 }, { x: 72, y: 30, size: 48 }, { x: 30, y: 74, size: 48 }, { x: 72, y: 76, size: 54 }] },
-  flowers: [
-    { x: 17, y: 24, size: 32, flower: F.cosmosPink, item: { id: "c-email", title: "Email", href: `mailto:${person.email}` } },
-    { x: 40, y: 27, size: 28, flower: F.gerbera, item: { id: "c-linkedin", title: "LinkedIn", href: person.linkedin } },
-    { x: 62, y: 23, size: 31, flower: F.ranunculusRose, item: { id: "c-github", title: "GitHub", href: person.github } },
-    { x: 84, y: 26, size: 28, flower: F.rose, item: { id: "c-resume", title: "Resume", href: person.resume, download: true } },
-  ],
-};
+export const heroOrbit = ["server", "db", "cloud", "queue", "code", "card"].map((n) => ({ src: `/tech/orbit-${n}.webp` }));
 
 // Each scene is a cluster of big flowers. x, y and size are in % of the cluster width; h is its height.
 export const scenes = [
@@ -91,55 +79,31 @@ export const scenes = [
     ],
   },
   {
-    id: "projects",
-    label: "Projects",
-    word: "Projects",
-    hint: "Products I've built on.",
-    h: 80,
-    flowers: [
-      {
-        x: 30, y: 32, size: 48, flower: F.cosmos,
-        item: {
-          id: "kenpay", title: "KenPay", kicker: "Fintech · DeerX · Jan 2026 – Present", summary: project("KenPay").text,
-          points: kenpayStack.map((g) => `${g.h}: ${g.items.join(", ")}.`), chips: project("KenPay").stack,
-          link: { href: "https://kenpay.co", label: "kenpay.co" }, image: "/domains/fintech.jpg", alt: "Hands holding a phone with a banking app open",
-        },
-      },
-      {
-        x: 72, y: 38, size: 42, flower: F.gerbera,
-        item: {
-          id: "helloparts", title: "HelloParts", kicker: "Automotive · Gogroup · Nov 2022 – Oct 2025", summary: project("HelloParts").text,
-          points: hpCards.map((c) => `${c.h}: ${c.p}`), chips: project("HelloParts").stack,
-          link: { href: "https://helloparts.com/", label: "helloparts.com" }, image: "/domains/automotive.jpg", alt: "Close-up of a modern car headlight",
-        },
-      },
-      {
-        x: 43, y: 64, size: 34, flower: F.ranunculusRose,
-        item: {
-          id: "vcare", title: "V-Care", kicker: "Healthcare · Kotuko", summary: project("V-Care").text,
-          points: domain("healthcare").points, chips: project("V-Care").stack,
-          link: { href: "https://kotuko.it/bandi/", label: "kotuko.it" }, image: "/domains/healthcare.jpg", alt: "A stethoscope on a white desk",
-        },
-      },
-    ],
-  },
-  {
     id: "more",
     label: "More work",
     word: "More",
-    hint: "Two more I'm proud of.",
-    h: 58,
+    hint: "Three more products I've built on.",
+    h: 46,
+    mobile: { h: 150, spots: [{ x: 36, y: 28, size: 62 }, { x: 64, y: 76, size: 58 }, { x: 36, y: 122, size: 58 }] },
     flowers: [
       {
-        x: 33, y: 29, size: 48, flower: F.gerberaPeach,
+        x: 19, y: 22, size: 32, flower: F.ranunculusRose,
         item: {
-          id: "warehousing1", title: "Warehousing1", kicker: "Logistics · Gogroup", summary: domain("warehousing").summary,
-          points: domain("warehousing").points, chips: project("Warehousing1").stack,
-          link: { href: "https://warehousing1.com/", label: "warehousing1.com" }, image: "/domains/warehousing.jpg", alt: "A tall automated warehouse aisle",
+          id: "vcare", title: "V-Care", kicker: "Healthcare · Kotuko", summary: project("V-Care").text,
+          points: domain("healthcare").points, chips: project("V-Care").stack,
+          link: { href: "https://kotuko.it/bandi/", label: "kotuko.it" }, image: "/domains/healthcare.webp", alt: "Hospitals connected by data links sharing lab tests, imaging, prescriptions and notes",
         },
       },
       {
-        x: 70, y: 31, size: 40, flower: F.cosmosPink,
+        x: 50, y: 24, size: 30, flower: F.gerberaPeach,
+        item: {
+          id: "warehousing1", title: "Warehousing1", kicker: "Logistics · Gogroup", summary: domain("warehousing").summary,
+          points: domain("warehousing").points, chips: project("Warehousing1").stack,
+          link: { href: "https://warehousing1.com/", label: "warehousing1.com" }, image: "/domains/warehousing.webp", alt: "A warehouse with robots moving boxes and live dashboards above the shelves",
+        },
+      },
+      {
+        x: 81, y: 22, size: 31, flower: F.cosmosPink,
         item: {
           id: "mountain", title: "Mountain Guide", kicker: "Outdoors · Kotuko", summary: project("Mountain Guide").text,
           points: ["Worked on the Mountain Guide backend in Ruby on Rails and PostgreSQL, with PayPal payments."],
@@ -149,27 +113,85 @@ export const scenes = [
       },
     ],
   },
-  {
-    id: "skills",
-    label: "Skills",
-    word: "Skills",
-    hint: "What I work with, and where I studied.",
-    h: 58,
-    flowers: [
-      {
-        x: 35, y: 29, size: 50, flower: F.rose,
-        item: {
-          id: "skills", title: "Skills", kicker: "What I work with",
-          points: skills.map((g) => `${g.h}: ${g.items.join(", ")}.`),
-        },
-      },
-      {
-        x: 72, y: 31, size: 38, flower: F.gerbera,
-        item: {
-          id: "education", title: "Education", kicker: "Degrees",
-          points: education.map((e) => `${e.h}, ${e.p.replace(" · ", ", ")}.`),
-        },
-      },
+];
+
+// Project stories with an interactive diagram. Positions are [x, y] in % of the diagram width.
+export const kenpayStory = {
+  id: "kenpay",
+  kicker: "Fintech · DeerX · Jan 2026 – Present",
+  title: "KenPay",
+  text: project("KenPay").text,
+  link: { href: "https://kenpay.co", label: "kenpay.co" },
+  flower: F.cosmos,
+  hint: "How money moves through KenPay. Tap any part.",
+  diagram: {
+    desk: { h: 50 },
+    mob: { h: 98 },
+    nodes: [
+      { id: "customer", img: "/steps/customer.jpg", label: "Customer", line: "Signs up, tops up and pays.", desk: [7, 25], mob: [50, 5] },
+      { id: "topup", img: "/steps/topup.jpg", label: "Top-up · Card or PayPal", line: "Card through Stripe, or PayPal. Money in becomes points.", desk: [27, 25], mob: [50, 19] },
+      { id: "wallet", img: "/steps/wallet.jpg", label: "KenPay wallet", line: "Every user has a points balance to pay, send and receive.", desk: [49, 25], mob: [50, 38], main: true },
+      { id: "vendor", img: "/steps/vendor.jpg", label: "Vendor", line: "Gets paid in points, from a wallet or a payment link.", desk: [71, 25], mob: [50, 66] },
+      { id: "payout", img: "/steps/payout.jpg", label: "Payout · PayPal", line: "Vendors withdraw their balance through PayPal Payouts.", desk: [91, 25], mob: [50, 90] },
+      { id: "transfer", img: "/steps/friends.jpg", label: "Another user", line: "Users send points to each other.", desk: [33, 45], mob: [16, 52] },
+      { id: "ledger", img: "/steps/ledger.jpg", label: "Double-entry ledger", line: "Every movement is recorded on both sides and reconciled with Stripe and PayPal.", desk: [63, 45], mob: [84, 52] },
+      { id: "paylink", img: "/steps/paylink.jpg", label: "Payment link", line: "Vendors share a link and customers pay it.", desk: [71, 6], mob: [16, 79] },
+      { id: "admin", img: "/steps/admin.jpg", label: "Admin", line: "Reviews withdrawals and reports, with role-based permissions.", desk: [49, 6], mob: [84, 27] },
+    ],
+    links: [
+      ["customer", "topup", { flow: true }], ["topup", "wallet", { flow: true }], ["wallet", "vendor", { flow: true }],
+      ["vendor", "payout", { flow: true }], ["wallet", "transfer", { flow: true }], ["paylink", "vendor", { flow: true }],
+      ["wallet", "ledger", { dashed: true }], ["admin", "wallet", { dashed: true }],
     ],
   },
+};
+
+export const hpStory = {
+  id: "helloparts",
+  kicker: "Automotive · Gogroup · Nov 2022 – Oct 2025",
+  title: "HelloParts",
+  text: project("HelloParts").text,
+  link: { href: "https://helloparts.com/", label: "helloparts.com" },
+  flower: F.gerbera,
+  hint: "How an order travels. Tap any step.",
+  diagram: {
+    desk: { h: 40 },
+    mob: { h: 96 },
+    nodes: [
+      { id: "workshop", img: "/steps/workshop.jpg", label: "Workshop", line: "Workshops find the right part and order it.", desk: [9, 11], mob: [26, 6] },
+      { id: "insurance", img: "/steps/insurance.jpg", label: "Insurance", line: "Insurance partners and repair flows plug in here.", desk: [9, 31], mob: [74, 6] },
+      { id: "hp", img: "/steps/parts.jpg", label: "HelloParts", line: "Rails and Node.js microservices, with SNS and SQS keeping workflows apart.", desk: [40, 21], mob: [50, 26], main: true },
+      { id: "api", img: "/steps/dealer.jpg", label: "API dealers", line: "Asked for price and stock live.", desk: [72, 7], mob: [22, 50] },
+      { id: "catalogue", img: "/steps/catalogue.jpg", label: "Catalogue dealers", line: "Part files over SFTP become a 6M+ part catalog. One import went from 8 hours to under 4 minutes.", desk: [72, 35], mob: [78, 50] },
+      { id: "dms", img: "/steps/dms.jpg", label: "DMS", line: "Every order change is forwarded by webhook, so workshop, dealer and DMS stay in sync.", desk: [91, 21], mob: [50, 74] },
+    ],
+    links: [
+      ["workshop", "hp", { flow: true }], ["insurance", "hp", { flow: true }], ["hp", "api", { flow: true }],
+      ["hp", "catalogue", { flow: true }], ["hp", "dms", { flow: true }],
+    ],
+  },
+};
+
+
+// 001 Domains, shown as huge words.
+export const domainItems = ["automotive", "fintech", "warehousing", "healthcare"].map(fromDomain);
+
+// 003 Selected work: real screenshots of the live sites, in device frames.
+const moreItem = (id) => scenes.find((sc) => sc.id === "more").flowers.find((f) => f.item.id === id).item;
+export const workItems = [
+  {
+    id: "w-kenpay", title: "KenPay", kicker: "Fintech · DeerX", summary: project("KenPay").text,
+    points: kenpayStack.map((g) => `${g.h}: ${g.items.join(", ")}.`), chips: project("KenPay").stack,
+    link: { href: "https://kenpay.co", label: "kenpay.co" }, image: "/work/kenpay.webp", alt: "The KenPay home page",
+    shot: "/work/kenpay.webp", device: "laptop", wide: true,
+  },
+  {
+    id: "w-helloparts", title: "HelloParts", kicker: "Automotive · Gogroup", summary: project("HelloParts").text,
+    points: hpCards.map((c) => `${c.h}: ${c.p}`), chips: project("HelloParts").stack,
+    link: { href: "https://helloparts.com/", label: "helloparts.com" }, image: "/work/helloparts.webp", alt: "The HelloParts home page",
+    shot: "/work/helloparts.webp", device: "laptop", wide: true,
+  },
+  { ...moreItem("warehousing1"), id: "w-warehousing1", image: "/work/warehousing1.webp", alt: "The Warehousing1 home page", shot: "/work/warehousing1.webp", device: "laptop" },
+  { ...moreItem("vcare"), id: "w-vcare", shot: "/domains/healthcare.webp", device: "photo" },
+  { ...moreItem("mountain"), id: "w-mountain", shot: "/work/mountain.webp", device: "phone" },
 ];

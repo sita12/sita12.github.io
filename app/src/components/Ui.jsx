@@ -115,8 +115,14 @@ export function ArrowIcon() {
 export function Flower({ className }) {
   return (
     <svg viewBox="-12 -12 24 24" aria-hidden="true" className={className}>
-      {[0, 72, 144, 216, 288].map((r) => <ellipse key={r} cx="0" cy="-5.6" rx="3.6" ry="5.4" transform={`rotate(${r})`} />)}
-      <circle r="2.8" className="flower-core" />
+      {/* A tiny network hub: five nodes wired to a core. */}
+      {[0, 72, 144, 216, 288].map((r) => (
+        <g key={r} transform={`rotate(${r})`}>
+          <rect x="-0.7" y="-8" width="1.4" height="5" />
+          <circle cx="0" cy="-8.2" r="3" />
+        </g>
+      ))}
+      <circle r="3.4" className="flower-core" />
     </svg>
   );
 }
@@ -137,4 +143,54 @@ export function scrollToId(id) {
   if (lenis) lenis.scrollTo(el, { offset: id === "top" ? 0 : -72, duration: 1.4 });
   else el.scrollIntoView({ behavior: "smooth" });
   history.replaceState(null, "", `#${id}`);
+}
+
+/* A small pink "View" pill with a glancing eye and a soft ripple: the sign that tapping opens the details. */
+export function TapBadge({ className = "", onClick }) {
+  return (
+    <span className={`tap-badge ${className}`} aria-hidden="true" onClick={onClick}>
+      <svg viewBox="0 0 24 24" className="tap-eye">
+        <path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z" />
+        <circle className="tap-pupil" cx="12" cy="12" r="3.2" />
+      </svg>
+      <span className="tap-text">View<span className="tap-more">&nbsp;details</span></span>
+    </span>
+  );
+}
+
+/*
+  A short preview that unfolds as the row scrolls into view: a couple of lines, a few chips and
+  the "View details" pill. Its space is kept from the start, so nothing jumps while it opens.
+*/
+export function Preview({ text, chips = [], align = "left" }) {
+  const reduce = useReducedMotion();
+  return (
+    <motion.span
+      className={`pv ${align}`}
+      // The open state reaches past the edges so the pill's ripple and shadow are not cut off.
+      initial={reduce ? false : { clipPath: "inset(-40px -40px 100% -40px)", opacity: 0, y: 12 }}
+      whileInView={{ clipPath: "inset(-40px -40px -40px -40px)", opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "0px 0px -18% 0px" }}
+      transition={{ duration: 0.8, ease, delay: 1.1 }}
+    >
+      {text && <span className="pv-text">{text}</span>}
+      {chips.length > 0 && (
+        <span className="pv-chips">
+          {chips.slice(0, 4).map((c, i) => (
+            <motion.span
+              key={c}
+              className="chip"
+              initial={reduce ? false : { scale: 0.4, opacity: 0 }}
+              whileInView={{ scale: 1, opacity: 1 }}
+              viewport={{ once: true, margin: "0px 0px -18% 0px" }}
+              transition={{ type: "spring", stiffness: 380, damping: 12, delay: 1.5 + i * 0.07 }}
+            >
+              {c}
+            </motion.span>
+          ))}
+        </span>
+      )}
+      <TapBadge className="pv-badge" />
+    </motion.span>
+  );
 }

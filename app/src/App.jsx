@@ -4,8 +4,11 @@ import Lenis from "lenis";
 import { ThemeContext, useTheme } from "./theme.js";
 import { Nav } from "./components/Nav.jsx";
 import { Contact } from "./components/Sections.jsx";
-import { FlowerScene, HeroFlower, PetalRain, Timeline } from "./components/FlowerScene.jsx";
-import { about, companies, heroOrbit, scenes } from "./scenes.js";
+import { HeroFlower, PetalRain, Timeline } from "./components/FlowerScene.jsx";
+import { about, companies, domainItems, heroOrbit, hpStory, kenpayStory, workItems } from "./scenes.js";
+import { Story } from "./components/Story.jsx";
+import { DomainsEditorial, HeroTech, SelectedWork, TechMap } from "./components/Tech.jsx";
+import { skills } from "./data.js";
 
 function useSmoothScroll(enabled) {
   useEffect(() => {
@@ -40,10 +43,13 @@ export default function App() {
           <Nav theme={theme} onToggleTheme={toggleTheme} />
           <PetalRain />
           <main id="main">
-            <HeroFlower about={about} orbit={heroOrbit} />
-            {scenes.filter((s) => s.id === "domains").map((s) => <FlowerScene key={s.id} scene={s} />)}
+            <HeroFlower about={about} orbit={heroOrbit} decor={<HeroTech />} />
+            <DomainsEditorial items={domainItems} />
             <Timeline companies={companies} />
-            {scenes.filter((s) => s.id !== "domains").map((s) => <FlowerScene key={s.id} scene={s} />)}
+            <SelectedWork items={workItems} />
+            <Story story={kenpayStory} />
+            <Story story={hpStory} />
+            <TechMap skills={skills} />
             <Contact />
           </main>
         </LayoutGroup>
