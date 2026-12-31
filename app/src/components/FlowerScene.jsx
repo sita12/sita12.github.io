@@ -571,8 +571,6 @@ export function HeroFlower({ about, orbit = [], decor = null }) {
   const exitScale = useTransform(scrollYProgress, [0, 1], [1, 1.35]);
   const exitSpin = useTransform(scrollYProgress, [0, 1], [0, 60]);
   const exitFade = useTransform(scrollYProgress, [0.2, 0.95], [1, 0]);
-  const leftX = useTransform(scrollYProgress, [0, 1], ["0%", "-35%"]);
-  const rightX = useTransform(scrollYProgress, [0, 1], ["0%", "35%"]);
   const rotateX = useTransform(garden.my, (v) => v * -16);
   const rotateY = useTransform(garden.mx, (v) => v * 20);
 
@@ -591,20 +589,11 @@ export function HeroFlower({ about, orbit = [], decor = null }) {
     const r = e.currentTarget.getBoundingClientRect();
     show(about, { x: r.left + r.width / 2, y: r.top + r.height / 2 }, e.currentTarget, null);
   };
-  const [first, ...rest] = about.title.split(" ");
 
   return (
     <section ref={ref} className="hero-flower" id="top" aria-label="Introduction" {...garden.handlers}>
       <div className="hero-glow" aria-hidden="true" />
       {decor}
-      <div className="hero-giant" aria-hidden="true">
-        <motion.span style={{ x: leftX }} initial={reduce ? false : { y: "60%", opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ type: "spring", stiffness: 70, damping: 12, delay: 0.3 }}>
-          {first}
-        </motion.span>
-        <motion.span style={{ x: rightX }} initial={reduce ? false : { y: "-60%", opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ type: "spring", stiffness: 70, damping: 12, delay: 0.45 }}>
-          {rest.join(" ")}
-        </motion.span>
-      </div>
       <motion.div className="hero-3d" style={reduce ? undefined : { scale: exitScale, opacity: exitFade }}>
         <motion.div ref={stageRef} className="hero-stage" style={reduce ? undefined : { rotateX, rotateY }}>
           <Orbit flowers={orbit} />
