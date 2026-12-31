@@ -1356,3 +1356,182 @@ body:has(.bloom-layer) .nav { opacity: 0; pointer-events: none; transition: opac
   .dom-media img { border-radius: 22px; aspect-ratio: 16 / 11; height: auto; }
   .dom-media { aspect-ratio: auto; }
 }
+
+/* ═══ Experience: the timeline's spine draws itself as you scroll ═════ */
+.tl-wrap { position: relative; }
+.tl-wrap .tl { position: relative; z-index: 1; }
+.tl-rail { position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; translate: -1px 0; border-radius: 2px; pointer-events: none; z-index: 0; background: color-mix(in srgb, var(--aqua) 14%, transparent); }
+.tl-rail-fill { position: absolute; inset: 0; transform-origin: top; border-radius: inherit; background: linear-gradient(to bottom, var(--sky), var(--aqua)); box-shadow: 0 0 12px color-mix(in srgb, var(--aqua) 50%, transparent); }
+.tl-rail-tip { position: absolute; left: 50%; width: 12px; height: 12px; translate: -50% -50%; border-radius: 50%; background: var(--aqua); box-shadow: 0 0 0 5px color-mix(in srgb, var(--aqua) 22%, transparent), 0 0 18px var(--aqua); }
+@media (max-width: 760px) { .tl-rail { left: 4px; } }
+
+/* ═══ Domains: a small 3D tilt and a light sweep on hover ═════════════ */
+.dom-media { perspective: 900px; --rx: 0deg; --ry: 0deg; --lx: 50%; --ly: 50%; }
+.dom-media > img, .cine-pic, .dom-sweep { transform: rotateX(var(--rx)) rotateY(var(--ry)); transition: transform 0.6s var(--ease); }
+.dom-media:hover > img, .dom-media:hover .cine-pic, .dom-media:hover .dom-sweep { transition-duration: 0.15s; }
+.dom-sweep {
+  position: absolute; inset: 0; border-radius: 32px; pointer-events: none; opacity: 0; transition: transform 0.6s var(--ease), opacity 0.4s;
+  background:
+    radial-gradient(360px circle at var(--lx) var(--ly), rgba(255, 255, 255, 0.26), transparent 50%),
+    linear-gradient(115deg, transparent 40%, rgba(255, 255, 255, 0.42) 50%, transparent 60%);
+  background-size: 100% 100%, 280% 100%; background-position: 0 0, 130% 0; background-repeat: no-repeat;
+}
+.dom-media:hover .dom-sweep { opacity: 1; animation: dom-sweep 1.2s var(--ease) forwards; }
+@keyframes dom-sweep { to { background-position: 0 0, -30% 0; } }
+@media (max-width: 760px) { .dom-sweep { border-radius: 22px; } }
+
+/* ═══ KenPay: money moving between accounts, quietly ══════════════════ */
+.money-flow {
+  position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: 0.6;
+  -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 50%, #000 35%, transparent 90%); mask-image: radial-gradient(ellipse 75% 70% at 50% 50%, #000 35%, transparent 90%);
+}
+.money-flow svg { width: 100%; height: 100%; display: block; }
+.mf-link { fill: none; stroke: color-mix(in srgb, var(--aqua) 30%, transparent); stroke-width: 1.2; stroke-dasharray: 3 7; }
+.mf-coin { fill: var(--aqua); filter: drop-shadow(0 0 6px var(--aqua)); }
+.mf-ring { fill: none; stroke: color-mix(in srgb, var(--aqua) 40%, transparent); stroke-width: 1.2; }
+.mf-core { fill: color-mix(in srgb, var(--aqua) 70%, transparent); }
+.mf-node { animation: mf-pulse 5s ease-in-out infinite; }
+@keyframes mf-pulse { 50% { opacity: 0.5; } }
+@media (prefers-reduced-motion: reduce) { .mf-node, .dom-media:hover .dom-sweep { animation: none; } }
+
+/* ═══ Domains: cinematic layer over each picture ═══════════════════════ */
+.cine-pic { position: relative; display: block; width: 100%; height: 100%; border-radius: 32px; box-shadow: 0 24px 50px rgba(90, 20, 50, 0.22); }
+.dom-media .cine-pic .cine-img { position: relative; border-radius: 32px; box-shadow: none; }
+.cine-over, .cine-vignette { position: absolute; inset: 0; overflow: hidden; border-radius: 32px; pointer-events: none; }
+.cine-over { isolation: isolate; }
+.cine-fx { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; mix-blend-mode: screen; }
+.cine-trail { fill: none; stroke: rgba(255, 214, 240, 0.55); stroke-width: 0.35; stroke-linecap: round; stroke-dasharray: 6 120; animation: cine-trail linear infinite; filter: drop-shadow(0 0 1.2px #ff9fd0); }
+@keyframes cine-trail { from { stroke-dashoffset: 126; } to { stroke-dashoffset: 0; } }
+.cine-dot { fill: #fff; filter: drop-shadow(0 0 1.5px #ff7fc0) drop-shadow(0 0 3px #b98bff); }
+.cine-healthcare .cine-dot { filter: drop-shadow(0 0 1.5px #7fe9ff) drop-shadow(0 0 3px #6ff0cf); }
+.cine-healthcare .cine-trail { stroke: rgba(200, 245, 255, 0.6); filter: drop-shadow(0 0 1.2px #7fe9ff); }
+.cine-warehousing .cine-dot { fill: #9fe8ff; filter: drop-shadow(0 0 2px #4fd1ff); }
+.cine-pulse { position: absolute; width: 14%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; pointer-events: none; mix-blend-mode: screen;
+  background: radial-gradient(circle, rgba(255, 190, 230, 0.55), rgba(255, 140, 200, 0.12) 45%, transparent 70%); animation: cine-pulse 2.8s ease-in-out infinite; }
+.cine-healthcare .cine-pulse, .cine-warehousing .cine-pulse { background: radial-gradient(circle, rgba(160, 240, 255, 0.6), rgba(111, 240, 207, 0.14) 45%, transparent 70%); }
+.cine-warehousing .cine-pulse { width: 5%; animation-duration: 1.4s; }
+@keyframes cine-pulse { 0%, 100% { opacity: 0.25; transform: scale(0.75); } 50% { opacity: 1; transform: scale(1.15); } }
+
+/* Automotive: a laser scan sweeping over the car, like a 3D scanner */
+.cine-scan { position: absolute; top: 0; bottom: 38%; left: 0; width: 22%; pointer-events: none; mix-blend-mode: screen; animation: cine-scan 4.2s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  background: linear-gradient(90deg, transparent, rgba(255, 120, 190, 0.08) 60%, rgba(255, 170, 215, 0.35) 92%, #fff 98%, transparent);
+  -webkit-mask-image: linear-gradient(transparent, #000 15%, #000 85%, transparent); mask-image: linear-gradient(transparent, #000 15%, #000 85%, transparent); }
+@keyframes cine-scan { 0% { transform: translateX(-30%); opacity: 0; } 10% { opacity: 1; } 85% { opacity: 1; } 100% { transform: translateX(470%); opacity: 0; } }
+
+/* Warehousing: the hologram flickers, the floor grid streams toward you */
+.cine-holo { position: absolute; pointer-events: none; mix-blend-mode: screen; border-radius: 4px;
+  background: repeating-linear-gradient(0deg, rgba(140, 220, 255, 0.16) 0 1px, transparent 1px 4px), radial-gradient(closest-side, rgba(120, 210, 255, 0.28), transparent);
+  animation: cine-flicker 3.6s steps(1) infinite, cine-holo 6s linear infinite; }
+@keyframes cine-flicker { 0%, 100% { opacity: 0.9; } 40% { opacity: 0.6; } 42% { opacity: 1; } 44% { opacity: 0.4; } 46% { opacity: 0.95; } 78% { opacity: 0.7; } }
+@keyframes cine-holo { from { background-position: 0 0, 0 0; } to { background-position: 0 40px, 0 0; } }
+.cine-floor { position: absolute; left: -20%; right: -20%; bottom: 0; height: 34%; pointer-events: none; mix-blend-mode: screen; transform: perspective(220px) rotateX(62deg); transform-origin: bottom;
+  background: linear-gradient(rgba(120, 220, 255, 0.5) 1px, transparent 1px) 0 0 / 100% 22px; animation: cine-floor 1.6s linear infinite;
+  -webkit-mask-image: linear-gradient(transparent, #000 60%); mask-image: linear-gradient(transparent, #000 60%); opacity: 0.55; }
+@keyframes cine-floor { to { background-position: 0 22px; } }
+
+/* Engineering callouts on the car */
+.cine-tag { position: absolute; pointer-events: none; font: 600 8.5px/1 var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: #fff; white-space: nowrap; opacity: 0; animation: cine-tag 0.6s var(--ease) forwards; animation-delay: var(--d); animation-play-state: paused; }
+.cine-pic.is-on .cine-tag { animation-play-state: running; }
+@keyframes cine-tag { to { opacity: 1; } }
+.cine-tag-dot { position: absolute; left: -3px; top: -3px; width: 6px; height: 6px; border-radius: 50%; background: #ff8fc8; box-shadow: 0 0 0 3px rgba(255, 143, 200, 0.25), 0 0 10px #ff8fc8; animation: cine-pulse 2s ease-in-out infinite; }
+.cine-tag-lead { position: absolute; left: 0; top: -28px; width: 56px; height: 28px; overflow: visible; }
+.cine-tag-lead path { fill: none; stroke: rgba(255, 255, 255, 0.85); stroke-width: 1; stroke-dasharray: 80; stroke-dashoffset: 80; animation: cine-draw 0.8s var(--ease) forwards; animation-delay: var(--d); animation-play-state: paused; }
+.cine-pic.is-on .cine-tag-lead path { animation-play-state: running; }
+@keyframes cine-draw { to { stroke-dashoffset: 0; } }
+.cine-tag-text { position: absolute; left: 58px; top: -34px; padding: 4px 6px; border-radius: 3px; background: rgba(28, 12, 22, 0.78); border: 1px solid rgba(255, 143, 200, 0.45); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+.cine-tag.left .cine-tag-lead { left: -56px; transform: scaleX(-1); }
+.cine-tag.left .cine-tag-text { left: auto; right: 58px; }
+
+/* Depth: dust, a light that follows the mouse, film grain and a vignette */
+.cine-motes { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: screen; }
+.cine-motes i { position: absolute; bottom: -4%; border-radius: 50%; background: #ffd6ec; box-shadow: 0 0 6px #ff9fd0; opacity: 0; animation: cine-mote linear infinite; animation-play-state: paused; }
+.cine-pic.is-on .cine-motes i, .cine-pic.is-on .cine-scan, .cine-pic.is-on .cine-holo, .cine-pic.is-on .cine-floor, .cine-pic.is-on .cine-pulse, .cine-pic.is-on .cine-trail { animation-play-state: running; }
+.cine-scan, .cine-holo, .cine-floor, .cine-pulse, .cine-trail { animation-play-state: paused; }
+@keyframes cine-mote { 0% { transform: translate(0, 0); opacity: 0; } 15% { opacity: 0.9; } 85% { opacity: 0.6; } 100% { transform: translate(14px, -320px); opacity: 0; } }
+.cine-light { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: soft-light; opacity: 0; transition: opacity 0.5s;
+  background: radial-gradient(260px circle at var(--lx, 50%) var(--ly, 40%), rgba(255, 220, 240, 0.9), transparent 60%); }
+.dom-media:hover .cine-light { opacity: 1; }
+.cine-grain { position: absolute; inset: -50%; pointer-events: none; opacity: 0.09; mix-blend-mode: overlay; animation: cine-grain 0.9s steps(6) infinite;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+@keyframes cine-grain { 0% { transform: translate(0, 0); } 20% { transform: translate(-5%, 3%); } 40% { transform: translate(4%, -4%); } 60% { transform: translate(-3%, 5%); } 80% { transform: translate(5%, 2%); } 100% { transform: translate(0, 0); } }
+.cine-vignette { box-shadow: inset 0 0 70px rgba(10, 2, 8, 0.55), inset 0 0 0 1px rgba(255, 190, 225, 0.12); }
+@media (max-width: 760px) {
+  .cine-pic, .dom-media .cine-pic .cine-img, .cine-over, .cine-vignette { border-radius: 22px; }
+  .cine-grain, .cine-light { display: none; }
+}
+
+/* Code typing itself onto a screen in the experience photos */
+.cine-code { position: absolute; display: grid; align-content: start; gap: 9%; padding: 4% 3%; pointer-events: none; mix-blend-mode: screen; overflow: hidden; }
+.cine-code i { display: block; height: 7%; min-height: 2px; border-radius: 2px; transform-origin: left; transform: scaleX(0);
+  background: linear-gradient(90deg, rgba(255, 170, 215, 0.9), rgba(160, 220, 255, 0.8)); box-shadow: 0 0 6px rgba(255, 150, 210, 0.6);
+  animation: cine-type 3.2s steps(14) infinite; animation-play-state: paused; }
+.cine-pic.is-on .cine-code i { animation-play-state: running; }
+@keyframes cine-type { 0% { transform: scaleX(0); opacity: 1; } 45%, 80% { transform: scaleX(1); opacity: 1; } 100% { transform: scaleX(1); opacity: 0; } }
+.cine-warm .cine-pulse { width: 7%; background: radial-gradient(circle, rgba(255, 225, 160, 0.85), rgba(255, 190, 110, 0.18) 45%, transparent 70%); animation-duration: 2.2s; }
+.cine-cool .cine-pulse { width: 9%; background: radial-gradient(circle, rgba(255, 90, 120, 0.8), rgba(255, 60, 110, 0.15) 45%, transparent 70%); animation-duration: 1.6s; }
+.cine-mono .cine-pulse { width: 22%; background: radial-gradient(circle, rgba(255, 255, 255, 0.55), transparent 65%); animation-duration: 4s; }
+.cine-mono .cine-code i { background: rgba(255, 255, 255, 0.75); box-shadow: 0 0 6px rgba(255, 255, 255, 0.5); }
+.cine-co-deerx .cine-dot { fill: #fff; filter: drop-shadow(0 0 3px #cfe8ff); }
+
+/* Experience: a photo card in place of the company flower, with the company name over it */
+.tl-flower.tl-photo { aspect-ratio: auto; display: grid; place-items: center; }
+.tl-photo .dom-media.tl-photo-hit { width: min(100%, 340px); }
+.tl-photo-name { position: absolute; left: 50%; bottom: -20px; translate: -50% 0; z-index: 4; pointer-events: none; }
+.tl-photo-hit:hover .spot-title, .tl-photo-hit:focus-visible .spot-title { background: var(--aqua); color: var(--on-aqua); }
+.tl-photo-hit:focus-visible { outline: 3px solid var(--aqua); outline-offset: 6px; }
+@media (max-width: 760px) {
+  .tl-flower.tl-photo { margin-bottom: 30px; }
+  .tl-photo-name .spot-title { font-size: 22px; padding: 8px 18px 10px; }
+}
+
+/* Skills map: each group in its own colour, deep enough to stand out on the pink page */
+.tech .tm-node .iso-top, .tech .tm-node .iso-left, .tech .tm-node .iso-right { stroke: rgba(40, 20, 60, 0.22); }
+.tech .tm-lang .iso-top { fill: #e6e0ff; } .tech .tm-lang .iso-left { fill: #a99cf5; } .tech .tm-lang .iso-right { fill: #6f5fdc; }
+.tech .tm-cloud .iso-top { fill: #dcefff; } .tech .tm-cloud .iso-left { fill: #86bff3; } .tech .tm-cloud .iso-right { fill: #3f8ddb; }
+.tech .tm-cloud .iso-cloud circle, .tech .tm-cloud .iso-cloud rect { fill: #9fd0fb; }
+.tech .tm-cloud .iso-cloud { filter: drop-shadow(0 8px 12px rgba(40, 110, 200, 0.35)); }
+.tech .tm-data .iso-top { fill: #d2f5ec; } .tech .tm-data .iso-left { fill: #3fb79c; }
+.tech .tm-api .iso-top { fill: #ffecd0; } .tech .tm-api .iso-left { fill: #f6b65e; } .tech .tm-api .iso-right { fill: #de8424; }
+.tech .tm-arch .iso-top { fill: #f6d6e7; } .tech .tm-arch .iso-left { fill: #cf6fa3; } .tech .tm-arch .iso-right { fill: #9c3570; }
+.tech .tm-node .iso-shadow { fill: rgba(40, 20, 60, 0.18); }
+.tech .tm-node.dim { opacity: 0.68; }
+/* Experience: clear space between companies, so each name sits with its own dates */
+.tl-wrap .tl { gap: clamp(90px, 10vw, 150px); }
+@media (max-width: 760px) { .tl-wrap .tl { gap: 72px; } }
+
+/* ═══ Contact in the skills palette, with an animated envelope ═════════ */
+.mail-art { width: 170px; margin-bottom: 10px; perspective: 600px; }
+.mail-art svg { display: block; width: 100%; overflow: visible; transform: rotateX(8deg) rotateY(-12deg); filter: drop-shadow(0 18px 24px rgba(63, 60, 160, 0.25)); }
+.ma-shadow { fill: rgba(40, 20, 60, 0.16); animation: ma-shadow 4s ease-in-out infinite; transform-origin: 120px 196px; }
+.ma-float { animation: ma-float 4s ease-in-out infinite; }
+.ma-letter { animation: ma-letter 4s cubic-bezier(0.45, 0, 0.55, 1) infinite; }
+.ma-at { animation: ma-at 2s ease-in-out infinite; transform-origin: 198px 66px; }
+.ma-spark { stroke: #f6b65e; stroke-width: 2.4; stroke-linecap: round; opacity: 0; animation: ma-spark 2.4s ease-in-out infinite; }
+.ma-spark:nth-of-type(2n) { stroke: #3fb79c; }
+@keyframes ma-float { 50% { transform: translateY(-8px); } }
+@keyframes ma-shadow { 50% { transform: scaleX(0.86); opacity: 0.7; } }
+@keyframes ma-letter { 0%, 15% { transform: translateY(18px); } 45%, 70% { transform: translateY(-20px); } 100% { transform: translateY(18px); } }
+@keyframes ma-at { 50% { transform: scale(1.14); } }
+@keyframes ma-spark { 50% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .ma-shadow, .ma-float, .ma-letter, .ma-at, .ma-spark { animation: none; } .ma-spark { opacity: 1; } .ma-plane { display: none; } }
+
+.contact-title em .word-in, .contact-title em {
+  background: linear-gradient(100deg, #6f5fdc 0%, #3f8ddb 40%, #3fb79c 75%, #de8424 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;
+}
+.mail { border: 1.5px solid transparent; background: linear-gradient(var(--bg), var(--bg)) padding-box, linear-gradient(100deg, #8f80f0, #3f8ddb, #3fb79c) border-box; }
+:root[data-theme="light"] .mail { background: linear-gradient(#f7ecf3, #f7ecf3) padding-box, linear-gradient(100deg, #8f80f0, #3f8ddb, #3fb79c) border-box; }
+.mail:hover, :root[data-theme="light"] .mail:hover { background: linear-gradient(100deg, #6f5fdc, #3f8ddb, #2fa58c); color: #fff; border-color: transparent; }
+.copy { border-color: #f0a750; color: #b8651a; }
+:root:not([data-theme="light"]) .copy { color: #f6b65e; }
+.copy:hover { background: #f6b65e; border-color: #f6b65e; color: #3a2208; }
+.contact-links li:nth-child(1) a { border-color: rgba(63, 141, 219, 0.5); color: #2f74bd; }
+.contact-links li:nth-child(2) a { border-color: rgba(111, 95, 220, 0.5); color: #5a4bc9; }
+.contact-links li:nth-child(3) a { border-color: rgba(63, 183, 156, 0.55); color: #24876f; }
+:root:not([data-theme="light"]) .contact-links li:nth-child(1) a { color: #86bff3; }
+:root:not([data-theme="light"]) .contact-links li:nth-child(2) a { color: #b4a8ff; }
+:root:not([data-theme="light"]) .contact-links li:nth-child(3) a { color: #6fdcc2; }
+.contact-links li:nth-child(1) a:hover { background: #3f8ddb; border-color: #3f8ddb; color: #fff; }
+.contact-links li:nth-child(2) a:hover { background: #6f5fdc; border-color: #6f5fdc; color: #fff; }
+.contact-links li:nth-child(3) a:hover { background: #2fa58c; border-color: #2fa58c; color: #fff; }
+.contact .kicker { color: #6f5fdc; }

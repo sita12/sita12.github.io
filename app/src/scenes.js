@@ -52,7 +52,7 @@ const job = (e, flower) => {
     item: {
       id: `co-${org.toLowerCase().replace(/[^a-z]+/g, "-")}`, title: org, kicker: [e.role, place, e.when].filter(Boolean).join(" · "), summary: e.text,
       points: work.map((p) => `${p.name}: ${p.text}`), chips: [...new Set(work.flatMap((p) => p.stack))],
-      link: e.url ? { href: e.url, label: e.url.replace("https://", "") } : undefined,
+      link: e.url ? { href: e.url, label: new URL(e.url).hostname.replace(/^www\./, "") } : undefined,
     },
   };
 };

@@ -128,9 +128,9 @@ export const hpCards = [
 
 export const experience = [
   { when: "Jan 2026 – Present", role: "Senior Software Engineer", org: "DeerX", url: "https://deerx.io", text: "Production AWS architecture and payments backend for KenPay: ECS Fargate, VPC, ALB, RDS, Stripe, PayPal and a double-entry ledger.", link: { href: "https://kenpay.co", label: "kenpay.co" } },
-  { when: "Nov 2022 – Oct 2025", role: "Senior Software Engineer", org: "Gogroup, Germany", text: "HelloParts and Warehousing1 in Ruby on Rails and Node.js: VIN-based ordering, 20+ dealer integrations, a 6M+ part catalog, SNS and SQS pricing, Pusher, insurance and workshop flows." },
-  { when: "Jul 2022 – Dec 2022", role: "Senior Software Engineer", org: "Tai, Nepal", text: "A GraphQL API in Rails over several services, sign-in with AWS Cognito and Google, and wider RSpec coverage." },
-  { when: "Nov 2018 – Feb 2022", role: "Software Engineer", org: "Kotuko, Italy", text: "An event platform for clients including Tommy Hilfiger, LG and HDI, plus the V-Care and Mountain Guide apps. Rails, PostgreSQL, Redis, Sidekiq, PayPal, OneSignal and FCM." },
+  { when: "Nov 2022 – Oct 2025", role: "Senior Software Engineer", org: "Gogroup, Germany", url: "https://www.gogroup.co/", text: "HelloParts and Warehousing1 in Ruby on Rails and Node.js: VIN-based ordering, 20+ dealer integrations, a 6M+ part catalog, SNS and SQS pricing, Pusher, insurance and workshop flows." },
+  { when: "Jul 2022 – Dec 2022", role: "Senior Software Engineer", org: "Tai, Nepal", url: "https://tai.co.jp/en/news_category/terakoya/", text: "A GraphQL API in Rails over several services, sign-in with AWS Cognito and Google, and wider RSpec coverage." },
+  { when: "Nov 2018 – Feb 2022", role: "Software Engineer", org: "Kotuko, Italy", url: "https://www.kotuko.com.np/", text: "An event platform for clients including Tommy Hilfiger, LG and HDI, plus the V-Care and Mountain Guide apps. Rails, PostgreSQL, Redis, Sidekiq, PayPal, OneSignal and FCM." },
   { when: "Feb 2018 – Jun 2018", role: "Software Engineer Intern", org: "Microsoft Innovation Center, Kathmandu", text: "Features and database queries in Rails and PostgreSQL, with code reviews and pair programming." },
 ];
 

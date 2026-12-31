@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useInView, useMotionValue, useReducedMotion, useSpring } from "framer-motion";
 import { Arrow, DetailPanel } from "./FlowerScene.jsx";
 import { Preview, TapBadge } from "./Ui.jsx";
+import { CinePic, tilt } from "./CinePic.jsx";
 
 /*
   The technology side of the portfolio: editorial section heads, the Domains typography,
@@ -43,7 +44,7 @@ export function SectionHead({ title, note, light = false, align = "left" }) {
       initial={{ opacity: 0, y: 40 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "0px 0px -10% 0px" }}
-      transition={{ type: "spring", stiffness: 110, damping: 15 }}
+      transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
     >
       <h2 className="ed-title">{title}</h2>
       {note && <span className="ed-note">({note})</span>}
@@ -175,10 +176,12 @@ export function DomainsEditorial({ items }) {
                   whileInView={{ opacity: 1, scale: 1, rotate: 0 }}
                   viewport={{ once: true, margin: "0px 0px -10% 0px" }}
                   transition={{ type: "spring", stiffness: 120, damping: 11 }}
-                  whileHover={{ scale: 1.04, rotate: rev ? 2 : -2 }}
+                  whileHover={{ scale: 1.03 }}
                   whileTap={{ scale: 0.95 }}
+                  {...tilt(reduce)}
                 >
-                  <img src={d.image} alt={d.alt || ""} loading="lazy" />
+                  <CinePic kind={d.id} image={d.image} alt={d.alt || ""} />
+                  <span className="dom-sweep" aria-hidden="true" />
                 </motion.button>
                 <Arrow dir={narrow ? "down" : rev ? "left" : "right"} />
                 <motion.button
@@ -244,10 +247,10 @@ export function SelectedWork({ items }) {
             <motion.li
               key={w.id}
               className={`work-card ${w.wide ? "wide" : ""}`}
-              initial={reduce ? false : { opacity: 0, y: 60, scale: 0.94 }}
+              initial={reduce ? false : { opacity: 0, y: 50, scale: 0.97 }}
               whileInView={{ opacity: 1, y: 0, scale: 1 }}
               viewport={{ once: true, margin: "0px 0px -10% 0px" }}
-              transition={{ type: "spring", stiffness: 110, damping: 14, delay: (i % 3) * 0.1 }}
+              transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1], delay: (i % 3) * 0.09 }}
             >
               <button type="button" className="work-hit" onClick={(e) => show(w, e)} aria-haspopup="dialog" aria-label={`Open ${w.title}`}>
                 <span className="work-media"><Device kind={w.device} src={w.shot} alt={`${w.title} screenshot`} /></span>
@@ -397,7 +400,7 @@ export function TechMap({ skills }) {
               return (
                 <motion.g
                   key={n.id}
-                  className={`tm-node ${lit(n) ? "on" : ""} ${!lit(n) ? "dim" : ""}`}
+                  className={`tm-node tm-${n.group} ${lit(n) ? "on" : ""} ${!lit(n) ? "dim" : ""}`}
                   initial={reduce ? false : { opacity: 0, y: -40 }}
                   animate={inView ? { opacity: 1, y: lit(n) ? -10 : 0 } : {}}
                   transition={{ type: "spring", stiffness: 160, damping: 11 }}

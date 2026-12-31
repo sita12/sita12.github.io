@@ -6,7 +6,7 @@ import { Nav } from "./components/Nav.jsx";
 import { Contact } from "./components/Sections.jsx";
 import { HeroFlower, PetalRain, Timeline } from "./components/FlowerScene.jsx";
 import { about, companies, domainItems, heroOrbit, hpStory, kenpayStory, workItems } from "./scenes.js";
-import { Story } from "./components/Story.jsx";
+import { MoneyFlow, Story } from "./components/Story.jsx";
 import { DomainsEditorial, HeroTech, SelectedWork, TechMap } from "./components/Tech.jsx";
 import { skills } from "./data.js";
 
@@ -47,7 +47,7 @@ export default function App() {
             <DomainsEditorial items={domainItems} />
             <Timeline companies={companies} />
             <SelectedWork items={workItems} />
-            <Story story={kenpayStory} />
+            <Story story={kenpayStory} backdrop={<MoneyFlow />} />
             <Story story={hpStory} />
             <TechMap skills={skills} />
             <Contact />

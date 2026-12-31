@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion, useAnimationFrame, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform, useVelocity } from "framer-motion";
 import { ArrowIcon, Preview, TapBadge, ease } from "./Ui.jsx";
+import { CinePic, tilt } from "./CinePic.jsx";
 
 /*
   Big cut-out flowers with a title on each heart. Only the titles show; clicking a flower splits
@@ -407,7 +408,7 @@ function Cluster({ group, open, onOpen, garden }) {
 
 function SceneHead({ label, hint }) {
   return (
-    <motion.div className="scene-head" initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ type: "spring", stiffness: 120, damping: 14 }}>
+    <motion.div className="scene-head" initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}>
       <p className="kicker">{label}</p>
       <p className="scene-hint">{hint}</p>
     </motion.div>
@@ -468,55 +469,103 @@ export function Arrow({ dir }) {
   );
 }
 
+// A photo for each company on the experience timeline.
+const PHOTOS = {
+  "co-deerx": "/experience/deerx.webp",
+  "co-gogroup": "/experience/gogroup.webp",
+  "co-tai": "/experience/tai.webp",
+  "co-kotuko": "/experience/kotuko.webp",
+  "co-microsoft-innovation-center": "/experience/microsoft.webp",
+};
+
+/* The timeline's spine: a line that draws itself down the page as you scroll, with a glowing tip. */
+function useRail(ref) {
+  const reduce = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 75%", "end 55%"] });
+  const grow = useSpring(scrollYProgress, { stiffness: 140, damping: 30, restDelta: 0.001 });
+  const tip = useTransform(grow, (v) => `${v * 100}%`);
+  return reduce ? { scaleY: 1, top: "100%" } : { scaleY: grow, top: tip };
+}
+
 /* Experience: companies newest first, each flower pointing with an arrow to its dates. */
 export function Timeline({ companies }) {
   const { open, show, close } = useDetail();
   const garden = useGardenMotion();
   const narrow = useNarrow("(max-width: 760px)");
+  const railRef = useRef(null);
+  const rail = useRail(railRef);
+  const reduce = useReducedMotion();
+  const openCompany = (c, el) => {
+    const r = el.getBoundingClientRect();
+    show(c.item, { x: r.left + r.width / 2, y: r.top + r.height / 2 }, el, c.flower);
+  };
   return (
     <section className="scene tl-scene" id="experience" aria-label="Experience">
       <img className="tl-visual" src="/tech/service-nodes.webp" alt="" aria-hidden="true" loading="lazy" />
       <SceneWord word="Journey" />
       <div className="scene-inner">
         <SceneHead label="Experience" hint="Where I've worked, newest first." />
-        <ol className="tl" {...garden.handlers}>
-          {companies.map((c, i) => {
-            const rev = !narrow && i % 2 === 1;
-            const [from, to] = c.when.split(" – ");
-            return (
-              <li key={c.item.id} className={`tl-row ${rev ? "rev" : ""}`}>
-                <div className="tl-flower">
-                  <Flower f={c} pos={{ x: 50, y: 50, size: 100 }} h={100} index={i % 2} active={open?.item.id === c.item.id} onOpen={show} garden={garden} />
-                </div>
-                <Arrow dir={narrow ? "down" : rev ? "left" : "right"} />
-                <motion.div
-                  className="tl-time"
-                  initial={{ opacity: 0, x: narrow ? 0 : rev ? -60 : 60, y: narrow ? 30 : 0, scale: 0.8 }}
-                  whileInView={{ opacity: 1, x: 0, y: 0, scale: 1 }}
-                  viewport={{ once: true, margin: "0px 0px -15% 0px" }}
-                  transition={{ type: "spring", stiffness: 160, damping: 11, delay: 1.1 }}
-                >
-                  <p className="tl-when">
-                    <span>{from}</span>
-                    <span className="tl-dash" aria-label="to">–</span>
-                    <span className="tl-to">{to}</span>
-                  </p>
-                  <p className="tl-role">{c.role}</p>
-                  {c.place && <p className="tl-place">{c.place}</p>}
-                  <button
-                    type="button"
-                    className="tl-preview"
-                    onClick={(e) => e.currentTarget.closest(".tl-row").querySelector(".fl-hit")?.click()}
-                    aria-label={`Open ${c.item.title}`}
-                    aria-haspopup="dialog"
+        <div ref={railRef} className="tl-wrap">
+          <span className="tl-rail" aria-hidden="true">
+            <motion.span className="tl-rail-fill" style={{ scaleY: rail.scaleY }} />
+            <motion.span className="tl-rail-tip" style={{ top: rail.top }} />
+          </span>
+          <ol className="tl" {...garden.handlers}>
+            {companies.map((c, i) => {
+              const rev = !narrow && i % 2 === 1;
+              const [from, to] = c.when.split(" – ");
+              return (
+                <li key={c.item.id} className={`tl-row ${rev ? "rev" : ""}`}>
+                  <div className="tl-flower tl-photo">
+                    <motion.button
+                      type="button"
+                      className="dom-media tl-photo-hit"
+                      onClick={(e) => openCompany(c, e.currentTarget)}
+                      aria-haspopup="dialog"
+                      aria-label={`Open ${c.item.title}`}
+                      initial={reduce ? false : { opacity: 0, scale: 0.8, rotate: rev ? 6 : -6 }}
+                      whileInView={{ opacity: 1, scale: 1, rotate: 0 }}
+                      viewport={{ once: true, margin: "0px 0px -10% 0px" }}
+                      transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+                      whileHover={{ scale: 1.03 }}
+                      whileTap={{ scale: 0.95 }}
+                      {...tilt(reduce)}
+                    >
+                      <CinePic kind={c.item.id} image={PHOTOS[c.item.id]} alt="" />
+                      <span className="dom-sweep" aria-hidden="true" />
+                      <span className="tl-photo-name"><span className="spot-title">{c.item.title}</span></span>
+                    </motion.button>
+                  </div>
+                  <Arrow dir={narrow ? "down" : rev ? "left" : "right"} />
+                  <motion.div
+                    className="tl-time"
+                    initial={{ opacity: 0, x: narrow ? 0 : rev ? -60 : 60, y: narrow ? 30 : 0, scale: 0.8 }}
+                    whileInView={{ opacity: 1, x: 0, y: 0, scale: 1 }}
+                    viewport={{ once: true, margin: "0px 0px -15% 0px" }}
+                    transition={{ type: "spring", stiffness: 160, damping: 11, delay: 1.1 }}
                   >
-                    <Preview text={c.item.summary} chips={c.item.chips} align={rev ? "right" : narrow ? "center" : "left"} />
-                  </button>
-                </motion.div>
-              </li>
-            );
-          })}
-        </ol>
+                    <p className="tl-when">
+                      <span>{from}</span>
+                      <span className="tl-dash" aria-label="to">–</span>
+                      <span className="tl-to">{to}</span>
+                    </p>
+                    <p className="tl-role">{c.role}</p>
+                    {c.place && <p className="tl-place">{c.place}</p>}
+                    <button
+                      type="button"
+                      className="tl-preview"
+                      onClick={(e) => e.currentTarget.closest(".tl-row").querySelector(".tl-photo-hit")?.click()}
+                      aria-label={`Open ${c.item.title}`}
+                      aria-haspopup="dialog"
+                    >
+                      <Preview text={c.item.summary} chips={c.item.chips} align={rev ? "right" : narrow ? "center" : "left"} />
+                    </button>
+                  </motion.div>
+                </li>
+              );
+            })}
+          </ol>
+        </div>
       </div>
       <AnimatePresence>{open && <DetailPanel key={open.item.id} item={open.item} origin={open.origin} flower={open.flower} onClose={close} />}</AnimatePresence>
     </section>

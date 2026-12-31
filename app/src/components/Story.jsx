@@ -165,17 +165,56 @@ export function Diagram({ diagram, flower }) {
   );
 }
 
+/*
+  Money moving between accounts, drawn quietly behind the fintech story: a few account nodes,
+  thin links between them and small coins drifting along. Coins only move while it is on screen.
+*/
+const ACCOUNTS = [[120, 170], [380, 90], [660, 200], [990, 110], [1310, 210], [230, 520], [570, 640], [910, 560], [1250, 700], [90, 830], [760, 840], [1390, 470]];
+const TRANSFERS = [[0, 1], [1, 2], [2, 3], [3, 4], [0, 5], [5, 6], [6, 7], [7, 8], [2, 7], [4, 11], [11, 8], [5, 9], [6, 10], [10, 8]];
+
+export function MoneyFlow() {
+  const reduce = useReducedMotion();
+  const ref = useRef(null);
+  const inView = useInView(ref, { margin: "100px" });
+  return (
+    <div ref={ref} className="money-flow" aria-hidden="true">
+      <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+        {TRANSFERS.map(([a, b], i) => {
+          const d = curve(ACCOUNTS[a], ACCOUNTS[b], i % 2 ? 0.14 : -0.14);
+          return (
+            <g key={i}>
+              <path className="mf-link" d={d} />
+              {inView && !reduce && i % 2 === 0 && (
+                <circle r="4" className="mf-coin">
+                  <animateMotion dur={`${7 + (i % 4) * 1.5}s`} begin={`${-i * 0.9}s`} repeatCount="indefinite" path={d} keyPoints={i % 4 ? "0;1" : "1;0"} keyTimes="0;1" calcMode="linear" />
+                </circle>
+              )}
+            </g>
+          );
+        })}
+        {ACCOUNTS.map(([x, y], i) => (
+          <g key={i} className="mf-node" style={{ animationDelay: `${-i * 0.7}s` }}>
+            <circle cx={x} cy={y} r="13" className="mf-ring" />
+            <circle cx={x} cy={y} r="5" className="mf-core" />
+          </g>
+        ))}
+      </svg>
+    </div>
+  );
+}
+
 /* A project story: kicker, big title with a small spinning flower, a line about it, then its diagram. */
-export function Story({ story }) {
+export function Story({ story, backdrop = null }) {
   return (
     <section className="story" id={story.id} aria-labelledby={`${story.id}-title`}>
+      {backdrop}
       <div className="story-inner">
         <motion.div
           className="story-head"
           initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ type: "spring", stiffness: 110, damping: 14 }}
+          transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
         >
           <p className="kicker">{story.kicker}</p>
           <h2 id={`${story.id}-title`} className="story-title">{story.title}</h2>

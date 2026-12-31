@@ -150,6 +150,59 @@ export function Education() {
 }
 
 /* ── Contact: the seabed ───────────────────────────────────────────────── */
+/*
+  An envelope in the skills palette: a letter rises out of it and settles back, an @ badge pulses,
+  a paper plane circles and small sparks twinkle. SVG and CSS only; still with reduced motion.
+*/
+function MailArt() {
+  return (
+    <div className="mail-art" aria-hidden="true">
+      <svg viewBox="0 0 240 210">
+        <defs>
+          <linearGradient id="ma-body" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#8f80f0" /><stop offset="1" stopColor="#3f8ddb" /></linearGradient>
+          <linearGradient id="ma-front" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#c2b8fa" /><stop offset="0.55" stopColor="#8fc6f5" /><stop offset="1" stopColor="#5fcfb4" /></linearGradient>
+          <linearGradient id="ma-flap" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#6f5fdc" /><stop offset="1" stopColor="#5a7fe0" /></linearGradient>
+          <radialGradient id="ma-at" cx="0.35" cy="0.3"><stop offset="0" stopColor="#ffe2b0" /><stop offset="1" stopColor="#de8424" /></radialGradient>
+        </defs>
+        <ellipse className="ma-shadow" cx="120" cy="196" rx="78" ry="9" />
+        <g className="ma-float">
+          <path d="M40 84 L120 30 L200 84 Z" fill="url(#ma-flap)" />
+          <rect x="40" y="84" width="160" height="100" rx="12" fill="url(#ma-body)" />
+          <g className="ma-letter">
+            <rect x="58" y="52" width="124" height="96" rx="8" fill="#ffffff" />
+            <rect x="72" y="68" width="60" height="7" rx="3.5" fill="#6f5fdc" />
+            <rect x="72" y="84" width="96" height="5" rx="2.5" fill="#86bff3" />
+            <rect x="72" y="96" width="82" height="5" rx="2.5" fill="#3fb79c" />
+            <rect x="72" y="108" width="90" height="5" rx="2.5" fill="#f6b65e" />
+          </g>
+          <path d="M40 92 L120 140 L200 92 L200 172 Q200 184 188 184 L52 184 Q40 184 40 172 Z" fill="url(#ma-front)" />
+          <path d="M40 184 L104 128 M200 184 L136 128" stroke="rgba(255,255,255,0.55)" strokeWidth="2" />
+          <g className="ma-at">
+            <circle cx="198" cy="66" r="19" fill="url(#ma-at)" />
+            <text x="198" y="73" textAnchor="middle" fontSize="21" fontWeight="700" fill="#fff" fontFamily="Manrope, sans-serif">@</text>
+          </g>
+        </g>
+        <g className="ma-plane">
+          <path d="M0 0 L18 -7 L6 6 Z" fill="#3fb79c" />
+          <path d="M6 6 L8 -1 L18 -7 Z" fill="#2f8f7a" />
+          <animateMotion dur="7s" repeatCount="indefinite" rotate="auto" path="M120 18 C 210 8, 236 110, 170 150 C 110 186, 14 150, 18 86 C 22 34, 70 22, 120 18 Z" />
+        </g>
+        {[[30, 40], [214, 128], [58, 160], [176, 22]].map(([x, y], i) => (
+          <path key={i} className="ma-spark" style={{ animationDelay: `${i * 0.6}s` }} d={`M${x} ${y - 6} V${y + 6} M${x - 6} ${y} H${x + 6}`} />
+        ))}
+      </svg>
+    </div>
+  );
+}
+
+/* Fade and rise in turn, a beat apart. */
+const stagger = (i) => ({
+  initial: { opacity: 0, y: 18 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true, margin: "0px 0px -8% 0px" },
+  transition: { duration: 0.7, ease, delay: 0.15 + i * 0.08 },
+});
+
 export function Contact() {
   const [copied, setCopied] = useState(false);
   const copy = async () => {
@@ -164,7 +217,7 @@ export function Contact() {
   return (
     <section className="contact" id="contact" data-zone="Garden">
       <div className="wrap contact-inner">
-        <img className="contact-flower" src="/tech/contact.webp" alt="" aria-hidden="true" />
+        <MailArt />
         <p className="kicker kicker-center">Contact</p>
         <SplitHeading className="contact-title" parts={[{ t: "Let's" }, { t: "connect.", em: true }]} />
         <Reveal className="mail-row" delay={0.1}>
@@ -183,9 +236,9 @@ export function Contact() {
           </button>
         </Reveal>
         <ul className="contact-links">
-          <li><Magnetic><a href={person.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a></Magnetic></li>
-          <li><Magnetic><a href={person.github} target="_blank" rel="noopener noreferrer">GitHub</a></Magnetic></li>
-          <li><Magnetic><a href={person.resume} download>Resume (PDF)</a></Magnetic></li>
+          <motion.li {...stagger(0)}><Magnetic><a href={person.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a></Magnetic></motion.li>
+          <motion.li {...stagger(1)}><Magnetic><a href={person.github} target="_blank" rel="noopener noreferrer">GitHub</a></Magnetic></motion.li>
+          <motion.li {...stagger(2)}><Magnetic><a href={person.resume} download>Resume (PDF)</a></Magnetic></motion.li>
         </ul>
       </div>
       <footer className="wrap footer">
