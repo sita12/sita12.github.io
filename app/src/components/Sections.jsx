@@ -4,8 +4,9 @@ import {
   useTransform, useVelocity,
 } from "framer-motion";
 import { community, education, experience, marquee, person, projects, skills } from "../data.js";
-import { WaterShader } from "./Effects.jsx";
 import { ArrowIcon, Magnetic, Reveal, SplitHeading, ease, finePointer, scrollToId } from "./Ui.jsx";
+import { ContactFlowers } from "./FlowerScene.jsx";
+import { contactFlowers } from "../scenes.js";
 
 /* ── Hero ──────────────────────────────────────────────────────────────── */
 function Letters({ text, start, delay = 0, className }) {
@@ -30,9 +31,9 @@ export function Hero({ ready }) {
   const ref = useRef(null);
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
-  const titleY = useTransform(scrollYProgress, [0, 1], ["0%", "-30%"]);
-  const photoY = useTransform(scrollYProgress, [0, 1], ["0%", "-60%"]);
   const fade = useTransform(scrollYProgress, [0, 0.7], [1, 0]);
+  const titleY = useTransform(scrollYProgress, [0, 1], ["0%", "-30%"]);
+  const titleScale = useTransform(scrollYProgress, [0, 1], [1, 1]);
   const fadeIn = (d) => ({
     initial: { opacity: 0, y: 24 },
     animate: ready ? { opacity: 1, y: 0 } : {},
@@ -40,63 +41,56 @@ export function Hero({ ready }) {
   });
 
   return (
-    <section ref={ref} className="hero" id="top" data-zone="Surface">
-      <WaterShader />
-      <div className="rays" aria-hidden="true"><i /><i /><i /><i /><i /></div>
+    <section ref={ref} className="hero-plain" id="top" data-zone="Bloom">
+      <div className="hero">
+        <motion.div className="wrap hero-inner" style={reduce ? undefined : { opacity: fade }}>
+          <motion.h1 className="hero-title" aria-label="Sita Neupane" style={reduce ? undefined : { y: titleY, scale: titleScale }}>
+            <span className="line"><Letters text="Sita" start={ready} /></span>
+            <span className="line line-2"><em><Letters text="Neupane" start={ready} delay={0.2} /></em></span>
+          </motion.h1>
 
-      <motion.div className="wrap hero-inner" style={reduce ? undefined : { opacity: fade }}>
+          <div className="hero-bottom">
+            <motion.div className="hero-copy" {...fadeIn(0.6)}>
+              <p className="lede">
+                Senior software developer with <b>8+ years</b> of Ruby on Rails and <b>4+ years</b> of Node.js, working across
+                automotive, fintech, warehousing, healthcare and more.
+              </p>
+              <div className="cta">
+                <Magnetic>
+                  <a className="btn" href={person.resume} download>
+                    <svg viewBox="0 0 24 24" aria-hidden="true" className="icon"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14" /></svg>
+                    Download resume
+                  </a>
+                </Magnetic>
+                <Magnetic>
+                  <a className="btn btn-ghost" href="#contact" onClick={(e) => { e.preventDefault(); scrollToId("contact"); }}>Get in touch</a>
+                </Magnetic>
+              </div>
+            </motion.div>
 
-        <motion.h1 className="hero-title" aria-label="Sita Neupane" style={reduce ? undefined : { y: titleY }}>
-          <span className="line"><Letters text="Sita" start={ready} /></span>
-          <span className="line line-2"><em><Letters text="Neupane" start={ready} delay={0.2} /></em></span>
-        </motion.h1>
+            <motion.figure
+              className="hero-photo"
+              initial={{ opacity: 0, scale: 0.6 }}
+              animate={ready ? { opacity: 1, scale: 1 } : {}}
+              transition={{ type: "spring", stiffness: 90, damping: 14, delay: 0.5 }}
+            >
+              <div className="bubble-frame">
+                <img src="/profile.jpeg" alt="Portrait of Sita Neupane" width="500" height="500" />
+              </div>
+              <svg className="orbit" viewBox="0 0 200 200" aria-hidden="true">
+                <defs><path id="orbit-path" d="M100,100 m-84,0 a84,84 0 1,1 168,0 a84,84 0 1,1 -168,0" /></defs>
+                <text><textPath href="#orbit-path">AUTOMOTIVE · FINTECH · RAILS · NODE.JS · AWS · </textPath></text>
+              </svg>
+            </motion.figure>
+          </div>
+        </motion.div>
 
-        <div className="hero-bottom">
-          <motion.div className="hero-copy" {...fadeIn(0.6)}>
-            <p className="lede">
-              Senior software developer with <b>8+ years</b> of Ruby on Rails and <b>4+ years</b> of Node.js, working across
-              automotive, fintech, warehousing, healthcare and more.
-            </p>
-            <div className="cta">
-              <Magnetic>
-                <a className="btn" href={person.resume} download>
-                  <svg viewBox="0 0 24 24" aria-hidden="true" className="icon"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14" /></svg>
-                  Download resume
-                </a>
-              </Magnetic>
-              <Magnetic>
-                <a className="btn btn-ghost" href="#contact" onClick={(e) => { e.preventDefault(); scrollToId("contact"); }}>Get in touch</a>
-              </Magnetic>
-            </div>
-          </motion.div>
 
-          <motion.figure
-            className="hero-photo"
-            style={reduce ? undefined : { y: photoY }}
-            initial={{ opacity: 0, scale: 0.6 }}
-            animate={ready ? { opacity: 1, scale: 1 } : {}}
-            transition={{ type: "spring", stiffness: 90, damping: 14, delay: 0.5 }}
-          >
-            <div className="bubble-frame">
-              <img src="/profile.jpeg" alt="Portrait of Sita Neupane" width="500" height="500" />
-            </div>
-            <svg className="orbit" viewBox="0 0 200 200" aria-hidden="true">
-              <defs><path id="orbit-path" d="M100,100 m-84,0 a84,84 0 1,1 168,0 a84,84 0 1,1 -168,0" /></defs>
-              <text><textPath href="#orbit-path">AUTOMOTIVE · FINTECH · RAILS · NODE.JS · AWS · </textPath></text>
-            </svg>
-          </motion.figure>
-        </div>
-      </motion.div>
-
-      <a className="dive" href="#domains" onClick={(e) => { e.preventDefault(); scrollToId("domains"); }} aria-label="Scroll to the domains section">
-        <span>Dive in</span>
-        <i aria-hidden="true" />
-      </a>
-
-      <svg className="waves" viewBox="0 0 2880 120" preserveAspectRatio="none" aria-hidden="true">
-        <path className="w1" d="M0 60 C 240 20 480 100 720 60 S 1200 20 1440 60 S 1920 100 2160 60 S 2640 20 2880 60 V120 H0Z" />
-        <path className="w2" d="M0 80 C 240 40 480 110 720 80 S 1200 40 1440 80 S 1920 110 2160 80 S 2640 40 2880 80 V120 H0Z" />
-      </svg>
+        <motion.a className="dive" style={reduce ? undefined : { opacity: fade }} href="#domains" onClick={(e) => { e.preventDefault(); scrollToId("domains"); }} aria-label="Scroll to the domains section">
+          <span>Scroll to bloom</span>
+          <i aria-hidden="true" />
+        </motion.a>
+      </div>
     </section>
   );
 }
@@ -141,137 +135,6 @@ export function Marquee() {
   );
 }
 
-/* ── Experience: a pipe that fills as you scroll ───────────────────────── */
-export function Experience() {
-  const ref = useRef(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.7", "end 0.6"] });
-  const fill = useSpring(scrollYProgress, { stiffness: 120, damping: 28 });
-  return (
-    <section className="section wrap" id="experience" data-zone="Experience">
-      <div className="section-head">
-        <p className="kicker">Experience</p>
-        <SplitHeading parts={[{ t: "Where I've" }, { t: "worked", em: true }]} />
-      </div>
-      <div className="timeline" ref={ref}>
-        <div className="t-pipe" aria-hidden="true"><motion.span className="pipe-fill" style={{ scaleY: fill }} /></div>
-        <ol>
-          {experience.map((e, i) => (
-            <Reveal as="li" key={e.when} delay={i * 0.04}>
-              <span className="t-node" aria-hidden="true" />
-              <p className="when">{e.when}</p>
-              <h3>
-                {e.role} ·{" "}
-                {e.url ? <a href={e.url} target="_blank" rel="noopener noreferrer">{e.org}</a> : e.org}
-              </h3>
-              <p>
-                {e.text}
-                {e.link && <> <a className="inline-link" href={e.link.href} target="_blank" rel="noopener noreferrer">{e.link.label} ↗</a></>}
-              </p>
-            </Reveal>
-          ))}
-        </ol>
-      </div>
-    </section>
-  );
-}
-
-/* ── Work: cards that tilt toward the pointer ──────────────────────────── */
-function ProjectCard({ p, i }) {
-  const ref = useRef(null);
-  const reduce = useReducedMotion();
-  const rx = useMotionValue(0);
-  const ry = useMotionValue(0);
-  const srx = useSpring(rx, { stiffness: 200, damping: 20 });
-  const sry = useSpring(ry, { stiffness: 200, damping: 20 });
-  const gx = useMotionValue(50);
-  const gy = useMotionValue(50);
-  const glow = useTransform([gx, gy], ([a, b]) => `radial-gradient(420px circle at ${a}% ${b}%, hsl(${p.hue} 90% 70% / 0.22), transparent 60%)`);
-  const tilt = finePointer && !reduce;
-  const Tag = p.url ? motion.a : motion.div;
-  const linkProps = p.url ? { href: p.url, target: "_blank", rel: "noopener noreferrer", "data-cursor": "Visit" } : {};
-  return (
-    <motion.li
-      className="card-wrap"
-      initial={{ opacity: 0, y: 50 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "0px 0px -8% 0px" }}
-      transition={{ duration: 0.9, ease, delay: (i % 3) * 0.08 }}
-    >
-      <Tag
-        ref={ref}
-        className="card"
-        {...linkProps}
-        style={tilt ? { rotateX: srx, rotateY: sry } : undefined}
-        onPointerMove={tilt ? (e) => {
-          const r = ref.current.getBoundingClientRect();
-          const px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
-          ry.set((px - 0.5) * 10); rx.set((0.5 - py) * 10);
-          gx.set(px * 100); gy.set(py * 100);
-        } : undefined}
-        onPointerLeave={tilt ? () => { rx.set(0); ry.set(0); } : undefined}
-      >
-        <motion.span className="card-glow" style={{ background: glow }} aria-hidden="true" />
-        <span className="card-orb" style={{ "--h": p.hue }} aria-hidden="true" />
-        <span className="card-top">
-          <span className="badge">{p.tag}</span>
-          {p.url && <span className="visit">Visit {p.visit} <ArrowIcon /></span>}
-        </span>
-        <span className="card-name">{p.name}</span>
-        <span className="card-text">{p.text}</span>
-        <span className="chips">{p.stack.map((s) => <span className="chip" key={s}>{s}</span>)}</span>
-      </Tag>
-    </motion.li>
-  );
-}
-
-export function Work() {
-  return (
-    <section className="section wrap" id="work" data-zone="Work">
-      <div className="section-head">
-        <p className="kicker">Selected work</p>
-        <SplitHeading parts={[{ t: "Products I've" }, { t: "built on", em: true }]} />
-      </div>
-      <ul className="cards">
-        {projects.map((p, i) => <ProjectCard key={p.name} p={p} i={i} />)}
-      </ul>
-    </section>
-  );
-}
-
-/* ── Skills ────────────────────────────────────────────────────────────── */
-export function Skills() {
-  return (
-    <section className="section wrap" id="skills" data-zone="Skills">
-      <div className="section-head">
-        <p className="kicker">Skills</p>
-        <SplitHeading parts={[{ t: "What I" }, { t: "work with", em: true }]} />
-      </div>
-      <div className="skills">
-        {skills.map((g, i) => (
-          <Reveal key={g.h} className="skill glass" delay={(i % 3) * 0.06}>
-            <h3>{g.h}</h3>
-            <ul className="chips">
-              {g.items.map((s, k) => (
-                <motion.li
-                  key={s}
-                  className="chip"
-                  initial={{ opacity: 0, scale: 0.6 }}
-                  whileInView={{ opacity: 1, scale: 1 }}
-                  viewport={{ once: true }}
-                  transition={{ type: "spring", stiffness: 260, damping: 18, delay: 0.15 + k * 0.03 }}
-                  whileHover={{ y: -3 }}
-                >
-                  {s}
-                </motion.li>
-              ))}
-            </ul>
-          </Reveal>
-        ))}
-      </div>
-    </section>
-  );
-}
-
 /* ── Education and community ───────────────────────────────────────────── */
 export function Education() {
   return (
@@ -301,13 +164,11 @@ export function Contact() {
     }
   };
   return (
-    <section className="contact" id="contact" data-zone="Seabed">
+    <section className="contact" id="contact" data-zone="Garden">
       <div className="wrap contact-inner">
         <p className="kicker kicker-center">Contact</p>
         <SplitHeading className="contact-title" parts={[{ t: "Let's" }, { t: "connect.", em: true }]} />
-        <Reveal as="p" className="contact-copy">
-          Open to senior backend, Rails, Node.js and platform roles, especially in automotive or fintech. Remote or on-site.
-        </Reveal>
+        <ContactFlowers group={contactFlowers} />
         <Reveal className="mail-row" delay={0.1}>
           <Magnetic strength={0.15}>
             <a className="mail" href={`mailto:${person.email}`}>
@@ -323,11 +184,6 @@ export function Contact() {
             </AnimatePresence>
           </button>
         </Reveal>
-        <ul className="contact-links">
-          <li><Magnetic><a href={person.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a></Magnetic></li>
-          <li><Magnetic><a href={person.github} target="_blank" rel="noopener noreferrer">GitHub</a></Magnetic></li>
-          <li><Magnetic><a href={person.resume} download>Resume (PDF)</a></Magnetic></li>
-        </ul>
       </div>
       <footer className="wrap footer">
         <p>© {new Date().getFullYear()} Sita Neupane</p>

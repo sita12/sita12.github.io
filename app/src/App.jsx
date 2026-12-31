@@ -1,13 +1,11 @@
-import { useCallback, useEffect, useState } from "react";
-import { AnimatePresence, LayoutGroup, MotionConfig, useReducedMotion } from "framer-motion";
+import { useEffect } from "react";
+import { LayoutGroup, MotionConfig, useReducedMotion } from "framer-motion";
 import Lenis from "lenis";
 import { ThemeContext, useTheme } from "./theme.js";
-import { Bubbles, Depth, Loader } from "./components/Effects.jsx";
 import { Nav } from "./components/Nav.jsx";
-import { Contact, Education, Experience, Hero, Marquee, Skills, Work } from "./components/Sections.jsx";
-import { Domains } from "./components/Domains.jsx";
-import { KenPay } from "./components/KenPay.jsx";
-import { HelloParts } from "./components/HelloParts.jsx";
+import { Contact } from "./components/Sections.jsx";
+import { FlowerScene, HeroFlower, PetalRain, Timeline } from "./components/FlowerScene.jsx";
+import { about, companies, heroOrbit, scenes } from "./scenes.js";
 
 function useSmoothScroll(enabled) {
   useEffect(() => {
@@ -23,8 +21,8 @@ function useSmoothScroll(enabled) {
 export default function App() {
   const reduce = useReducedMotion();
   const [theme, toggleTheme] = useTheme();
-  const [loaded, setLoaded] = useState(false);
-  const done = useCallback(() => setLoaded(true), []);
+  // No intro screen: the page is ready as soon as it mounts.
+  const loaded = true;
   useSmoothScroll(!reduce);
 
   // Land on the right section when the page opens with a #hash.
@@ -39,20 +37,12 @@ export default function App() {
       <MotionConfig reducedMotion="user">
         <LayoutGroup>
           <a className="skip" href="#main">Skip to content</a>
-          <AnimatePresence>{!loaded && <Loader key="loader" onDone={done} />}</AnimatePresence>
-          <Depth />
-          <Bubbles />
           <Nav theme={theme} onToggleTheme={toggleTheme} />
+          <PetalRain />
           <main id="main">
-            <Hero ready={loaded} />
-            <Marquee />
-            <Domains />
-            <KenPay />
-            <HelloParts />
-            <Experience />
-            <Work />
-            <Skills />
-            <Education />
+            <HeroFlower about={about} orbit={heroOrbit} />
+            <Timeline companies={companies} />
+            {scenes.map((s) => <FlowerScene key={s.id} scene={s} />)}
             <Contact />
           </main>
         </LayoutGroup>

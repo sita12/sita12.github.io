@@ -111,6 +111,16 @@ export function ArrowIcon() {
   );
 }
 
+/** A small five-petal flower, used as the brand mark. */
+export function Flower({ className }) {
+  return (
+    <svg viewBox="-12 -12 24 24" aria-hidden="true" className={className}>
+      {[0, 72, 144, 216, 288].map((r) => <ellipse key={r} cx="0" cy="-5.6" rx="3.6" ry="5.4" transform={`rotate(${r})`} />)}
+      <circle r="2.8" className="flower-core" />
+    </svg>
+  );
+}
+
 export function Drop({ className }) {
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true" className={className}>

@@ -11,16 +11,80 @@ export const person = {
 
 export const nav = [
   { id: "domains", label: "Domains" },
-  { id: "kenpay", label: "KenPay" },
-  { id: "helloparts", label: "HelloParts" },
+  { id: "projects", label: "Projects" },
   { id: "experience", label: "Experience" },
-  { id: "work", label: "Work" },
   { id: "contact", label: "Contact" },
-];
+]
 
 export const marquee = [
   "Ruby on Rails", "Node.js", "TypeScript", "NestJS", "PostgreSQL", "AWS ECS Fargate",
   "SNS · SQS", "Lambda", "Stripe", "PayPal", "Pusher", "Redis", "Docker",
+];
+
+// The flowers in the Domains section: each opens to show what I did there.
+// Photos are from Unsplash (Unsplash License).
+export const domainFlowers = [
+  {
+    id: "automotive",
+    title: "Automotive",
+    where: "Gogroup · HelloParts",
+    image: "/domains/automotive.jpg",
+    alt: "Close-up of a modern car headlight",
+    summary: "A parts catalog and ordering platform connecting workshops, DMS systems, insurance partners and more than 20 dealers.",
+    points: [
+      "Decoding the brand from a VIN and checking that requested part numbers really fit that vehicle.",
+      "Brands, distributors, suppliers and dealers: live price and stock APIs for some, SFTP catalogue files for others.",
+      "A catalog of over 6 million parts that keeps OEM, genuine and aftermarket parts apart.",
+      "Workshops on a DMS, insurance partners, and every order status flowing back to the DMS.",
+    ],
+    chips: ["VIN decoding", "20+ dealers", "6M+ parts", "DMS", "Insurance"],
+    link: { href: "https://helloparts.com/", label: "helloparts.com" },
+  },
+  {
+    id: "fintech",
+    title: "Fintech",
+    where: "DeerX · KenPay",
+    image: "/domains/fintech.jpg",
+    alt: "Hands holding a phone with a banking app open",
+    summary: "A US points wallet and payments platform: card and PayPal top-ups, payment links, wallet transfers and vendor payouts.",
+    points: [
+      "A double-entry ledger where debits always equal credits, reviewed with a chartered accountant.",
+      "Stripe and PayPal top-ups and payment links, with verified webhooks processed by a background worker.",
+      "Idempotency keys and row locks, so a payment is never applied twice and a balance is never spent twice.",
+      "PayPal payouts, KYC review, transaction limits and a reconciliation service.",
+    ],
+    chips: ["Ledger", "Stripe", "PayPal", "Payouts", "KYC"],
+    link: { href: "https://kenpay.co", label: "kenpay.co" },
+  },
+  {
+    id: "warehousing",
+    title: "Warehousing",
+    where: "Gogroup · Warehousing1",
+    image: "/domains/warehousing.jpg",
+    alt: "A tall automated warehouse aisle with stacked shelving",
+    summary: "A platform that matches customers with partner warehouses, with separate customer and partner platforms.",
+    points: [
+      "Integrated Pipedrive CRM with the customer and partner platforms.",
+      "Set up A/B testing with Split on the customer platform.",
+      "Built on Ruby on Rails and PostgreSQL.",
+    ],
+    chips: ["Ruby on Rails", "Pipedrive CRM", "Split A/B tests"],
+    link: { href: "https://warehousing1.com/", label: "warehousing1.com" },
+  },
+  {
+    id: "healthcare",
+    title: "Healthcare",
+    where: "Kotuko · V-Care",
+    image: "/domains/healthcare.jpg",
+    alt: "A stethoscope on a white desk",
+    summary: "A child health app that keeps a child's records and gives parents health suggestions.",
+    points: [
+      "Worked on the V-Care backend in Ruby on Rails and PostgreSQL.",
+      "Child health records and personalised suggestions for parents.",
+    ],
+    chips: ["Ruby on Rails", "PostgreSQL", "Health records"],
+    link: { href: "https://kotuko.it/bandi/", label: "kotuko.it" },
+  },
 ];
 
 export const domains = {

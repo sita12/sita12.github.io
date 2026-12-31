@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "framer-motion";
 import { nav, person } from "../data.js";
-import { Drop, Magnetic, ease, scrollToId } from "./Ui.jsx";
+import { Flower, Magnetic, ease, scrollToId } from "./Ui.jsx";
 
 export function Nav({ theme, onToggleTheme }) {
   const { scrollY } = useScroll();
@@ -46,7 +46,7 @@ export function Nav({ theme, onToggleTheme }) {
       >
         <div className="wrap nav-inner">
           <a className="brand" href="#top" onClick={go("top")} aria-label="Sita Neupane, back to top">
-            <Drop className="brand-drop" />
+            <Flower className="brand-drop" />
             <span>Sita Neupane</span>
           </a>
 
