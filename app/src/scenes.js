@@ -20,7 +20,7 @@ export const about = {
   id: "about",
   title: person.name,
   kicker: person.role,
-  tagline: "Senior software developer · Ruby on Rails 8+ yrs · Node.js 4+ yrs",
+  tagline: "Senior software developer · Ruby on Rails 8+ yrs · Node.js 4+ yrs · AWS 3+ yrs",
   summary: "Senior software developer with 8+ years of Ruby on Rails and 4+ years of Node.js, working across automotive, fintech, warehousing, healthcare and more.",
   points: [
     "Now at DeerX on KenPay: production AWS architecture, Stripe and PayPal payments, a double-entry ledger and PayPal payouts.",

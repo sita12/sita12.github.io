@@ -102,7 +102,8 @@ export function DetailPanel({ item, origin, flower, onClose }) {
         aria-modal="true"
         aria-labelledby={`bloom-title-${item.id}`}
         className="bloom-panel"
-        style={{ transformOrigin: growFrom }}
+        data-lenis-prevent
+        style={{ transformOrigin: growFrom, overscrollBehavior: "contain" }}
         initial={{ scale: 0.2, rotate: -14, opacity: 0 }}
         animate={{ scale: 1, rotate: 0, opacity: 1 }}
         exit={{ scale: 0.3, rotate: 10, opacity: 0, transition: { duration: 0.32, ease: [0.7, 0, 0.84, 0] } }}
@@ -483,7 +484,7 @@ export function Timeline({ companies }) {
   const garden = useGardenMotion();
   const narrow = useNarrow("(max-width: 760px)");
   return (
-    <section className="scene timeline" id="experience" aria-label="Experience">
+    <section className="scene tl-scene" id="experience" aria-label="Experience">
       <SceneWord word="Journey" />
       <div className="scene-inner">
         <SceneHead label="Experience" hint="Where I've worked, newest first. Tap a flower." />

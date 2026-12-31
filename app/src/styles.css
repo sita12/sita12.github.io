@@ -831,7 +831,6 @@ a.card:hover .visit .icon { transform: rotate(45deg); }
 
 /* Details panel */
 .bloom-backdrop { background: color-mix(in srgb, var(--aqua) 22%, color-mix(in srgb, var(--bg) 80%, transparent)); }
-.bloom-panel { overflow: hidden; }
 .bloom-panel:not(:has(.bloom-media)) { grid-template-columns: 1fr; width: min(760px, 100%); }
 .bloom-media.is-flower { display: grid; place-items: center; background: radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--sky) 40%, transparent), transparent 70%); }
 .bloom-media.is-flower img { position: relative; inset: auto; width: 86%; height: auto; object-fit: contain; animation: fl-spin 60s linear infinite; filter: drop-shadow(0 20px 30px rgba(120, 30, 70, 0.25)); }

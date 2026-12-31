@@ -41,8 +41,9 @@ export default function App() {
           <PetalRain />
           <main id="main">
             <HeroFlower about={about} orbit={heroOrbit} />
+            {scenes.filter((s) => s.id === "domains").map((s) => <FlowerScene key={s.id} scene={s} />)}
             <Timeline companies={companies} />
-            {scenes.map((s) => <FlowerScene key={s.id} scene={s} />)}
+            {scenes.filter((s) => s.id !== "domains").map((s) => <FlowerScene key={s.id} scene={s} />)}
             <Contact />
           </main>
         </LayoutGroup>
