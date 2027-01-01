@@ -469,7 +469,7 @@ a.card:hover .visit .icon { transform: rotate(45deg); }
 .list dd { color: var(--muted); margin-top: 2px; }
 
 /* ── Contact ────────────────────────────────────────────────────────────── */
-.contact { position: relative; z-index: 1; margin-top: 170px; padding: 140px 0 0; overflow: hidden; background: radial-gradient(ellipse at 50% 120%, color-mix(in srgb, var(--aqua) 18%, transparent), transparent 60%); }
+.contact { position: relative; z-index: 1; margin-top: 170px; padding: 140px 0 0; overflow: hidden; }
 .contact-inner { text-align: center; display: grid; justify-items: center; }
 .contact-title { font-size: clamp(56px, 11vw, 170px); line-height: 0.95; }
 .contact-copy { margin-top: 22px; max-width: 580px; font-size: 18px; }
@@ -698,15 +698,8 @@ a.card:hover .visit .icon { transform: rotate(45deg); }
 /* ═══ Flower garden: big cut-out flowers, titles on their hearts ═════════ */
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-/* Light theme background: rose quartz washed with lavender and peach light */
-:root[data-theme="light"] body {
-  background:
-    radial-gradient(1100px 760px at 8% 4%, rgba(214, 186, 240, 0.55), transparent 62%),
-    radial-gradient(900px 700px at 96% 34%, rgba(255, 205, 190, 0.5), transparent 60%),
-    radial-gradient(1000px 800px at 30% 100%, rgba(240, 170, 205, 0.35), transparent 60%),
-    linear-gradient(180deg, #f5e2ea 0%, #efdcec 50%, #f4dde3 100%) fixed;
-  background-attachment: fixed;
-}
+/* Light theme background: plain white */
+:root[data-theme="light"] body { background: #ffffff; }
 
 /* Hero: the gerbera with your photo at its heart, flowers circling, your name huge behind */
 .hero-flower { position: relative; min-height: 100vh; min-height: 100dvh; display: grid; place-items: center; padding: 96px 16px 40px; overflow: hidden; }
@@ -1034,7 +1027,6 @@ body:has(.bloom-layer) .nav { opacity: 0; pointer-events: none; transition: opac
 .work-panel {
   position: relative; width: min(1240px, 100%); margin-inline: auto; padding: clamp(36px, 6vw, 80px) clamp(20px, 5vw, 70px) clamp(36px, 5vw, 70px); border-radius: 36px; overflow: hidden;
   background: radial-gradient(800px 500px at 90% 0%, rgba(242, 167, 204, 0.16), transparent 60%), radial-gradient(700px 500px at 0% 100%, rgba(180, 160, 230, 0.14), transparent 60%), #2a1520;
-  box-shadow: 0 40px 90px rgba(60, 15, 40, 0.35);
 }
 .work-spark { position: absolute; right: 9%; top: 110px; width: 1px; height: 170px; background: linear-gradient(transparent, rgba(255, 255, 255, 0.45), transparent); }
 .work-spark::after { content: ""; position: absolute; left: -110px; top: 60px; width: 220px; height: 1px; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent); }
@@ -1520,7 +1512,7 @@ body:has(.bloom-layer) .nav { opacity: 0; pointer-events: none; transition: opac
   -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;
 }
 .mail { border: 1.5px solid transparent; background: linear-gradient(var(--bg), var(--bg)) padding-box, linear-gradient(100deg, #8f80f0, #3f8ddb, #3fb79c) border-box; }
-:root[data-theme="light"] .mail { background: linear-gradient(#f7ecf3, #f7ecf3) padding-box, linear-gradient(100deg, #8f80f0, #3f8ddb, #3fb79c) border-box; }
+:root[data-theme="light"] .mail { background: linear-gradient(#ffffff, #ffffff) padding-box, linear-gradient(100deg, #8f80f0, #3f8ddb, #3fb79c) border-box; }
 .mail:hover, :root[data-theme="light"] .mail:hover { background: linear-gradient(100deg, #6f5fdc, #3f8ddb, #2fa58c); color: #fff; border-color: transparent; }
 .copy { border-color: #f0a750; color: #b8651a; }
 :root:not([data-theme="light"]) .copy { color: #f6b65e; }
@@ -1535,3 +1527,5 @@ body:has(.bloom-layer) .nav { opacity: 0; pointer-events: none; transition: opac
 .contact-links li:nth-child(2) a:hover { background: #6f5fdc; border-color: #6f5fdc; color: #fff; }
 .contact-links li:nth-child(3) a:hover { background: #2fa58c; border-color: #2fa58c; color: #fff; }
 .contact .kicker { color: #6f5fdc; }
+/* Plain background: no decorative glow picture behind the experience timeline */
+.tl-visual { display: none; }
