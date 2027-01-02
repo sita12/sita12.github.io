@@ -92,7 +92,8 @@ const MOTES = Array.from({ length: 12 }, (_, i) => ({
   size: `${2 + (i % 3)}px`,
 }));
 
-export function CinePic({ kind, image, alt }) {
+/** `bare` draws only the moving details, for a photo whose layers are shown separately. */
+export function CinePic({ kind, image, alt, bare = false }) {
   const reduce = useReducedMotion();
   const ref = useRef(null);
   const svg = useRef(null);
@@ -113,18 +114,18 @@ export function CinePic({ kind, image, alt }) {
   if (reduce) return <img src={image} alt={alt} loading="lazy" />;
 
   return (
-    <span ref={ref} className={`cine-pic cine-${kind} ${fx.tone ? `cine-${fx.tone}` : ""}`}>
-      <img className="cine-img" src={image} alt={alt} loading="lazy" />
+    <span ref={ref} className={`cine-pic ${bare ? "bare" : ""} cine-${kind} ${fx.tone ? `cine-${fx.tone}` : ""}`}>
+      {!bare && <img className="cine-img" src={image} alt={alt} loading="lazy" />}
       <span className="cine-over">
       {fx.holo && <span className="cine-holo" style={{ left: `${fx.holo[0]}%`, top: `${fx.holo[1]}%`, width: `${fx.holo[2]}%`, height: `${fx.holo[3]}%` }} aria-hidden="true" />}
-      {kind === "automotive" && <span className="cine-scan" aria-hidden="true" />}
+      {kind === "automotive" && <span className="cine-clip" aria-hidden="true"><span className="cine-scan" /></span>}
       {kind === "warehousing" && <span className="cine-floor" aria-hidden="true" />}
       <svg ref={svg} className="cine-fx" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
         {fx.flows.map((f, i) => (
           <g key={i}>
             <path className="cine-trail" d={f.d} style={{ animationDelay: `${f.delay}s`, animationDuration: `${f.dur}s` }} />
             {[0, 0.33, 0.66].map((o) => (
-              <circle key={o} className="cine-dot" r={f.r}>
+              <circle key={o} className="cine-dot" r={f.r} opacity="0">
                 <animateMotion dur={`${f.dur}s`} begin={`${f.delay + o * f.dur}s`} repeatCount="indefinite" path={f.d} keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines="0.4 0 0.2 1" />
                 <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.15;0.8;1" dur={`${f.dur}s`} begin={`${f.delay + o * f.dur}s`} repeatCount="indefinite" />
               </circle>

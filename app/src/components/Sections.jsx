@@ -203,7 +203,7 @@ const stagger = (i) => ({
   transition: { duration: 0.7, ease, delay: 0.15 + i * 0.08 },
 });
 
-export function Contact() {
+export function Contact({ art = null }) {
   const [copied, setCopied] = useState(false);
   const copy = async () => {
     try {
@@ -217,7 +217,7 @@ export function Contact() {
   return (
     <section className="contact" id="contact" data-zone="Garden">
       <div className="wrap contact-inner">
-        <MailArt />
+        {art || <MailArt />}
         <p className="kicker kicker-center">Contact</p>
         <SplitHeading className="contact-title" parts={[{ t: "Let's" }, { t: "connect.", em: true }]} />
         <Reveal className="mail-row" delay={0.1}>

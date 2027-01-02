@@ -140,8 +140,10 @@ export function scrollToId(id) {
   const el = document.getElementById(id);
   if (!el) return;
   const lenis = window.__lenis;
-  if (lenis) lenis.scrollTo(el, { offset: id === "top" ? 0 : -72, duration: 1.4 });
-  else el.scrollIntoView({ behavior: "smooth" });
+  // A pinned 3D section opens as you scroll it, so arrive where it is already open.
+  const offset = el.dataset.pinned !== undefined ? (el.offsetHeight - innerHeight) * (Number(el.dataset.pinned) || 0.78) : id === "top" ? 0 : -72;
+  if (lenis) lenis.scrollTo(el, { offset, duration: 1.4 });
+  else window.scrollTo({ top: el.getBoundingClientRect().top + scrollY + offset, behavior: "smooth" });
   history.replaceState(null, "", `#${id}`);
 }
 

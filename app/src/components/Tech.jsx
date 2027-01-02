@@ -21,7 +21,7 @@ function useNarrow(query = "(max-width: 760px)") {
 }
 
 /* Opening a detail panel from whatever was tapped, and giving focus back to it afterwards. */
-function usePanel() {
+export function usePanel() {
   const [open, setOpen] = useState(null);
   const opener = useRef(null);
   const show = (item, e) => {
@@ -104,6 +104,23 @@ function Queue({ x, y, a = 22 }) {
   );
 }
 
+export const CodeCard = () => (
+    <motion.pre
+      className="code-card"
+      initial={{ opacity: 0, y: 30, rotate: -4 }}
+      animate={{ opacity: 1, y: 0, rotate: -2 }}
+      transition={{ type: "spring", stiffness: 90, damping: 12, delay: 2.2 }}
+    >
+      <code>
+        <span className="c-k">const</span> <span className="c-v">sita</span> = {"{"}{"\n"}
+        {"  "}<span className="c-p">role</span>: <span className="c-s">"Senior Software Developer"</span>,{"\n"}
+        {"  "}<span className="c-p">stack</span>: [<span className="c-s">"Rails"</span>, <span className="c-s">"Node.js"</span>, <span className="c-s">"AWS"</span>],{"\n"}
+        {"  "}<span className="c-p">years</span>: {"{"} <span className="c-p">rails</span>: <span className="c-n">8</span>, <span className="c-p">node</span>: <span className="c-n">4</span>, <span className="c-p">aws</span>: <span className="c-n">3</span> {"}"},{"\n"}
+        {"}"};
+      </code>
+    </motion.pre>
+);
+
 /* Floating cloud and service pieces behind the hero flower, with data dots moving between them. */
 export function HeroTech() {
   const reduce = useReducedMotion();
@@ -134,20 +151,7 @@ export function HeroTech() {
         <g className="ht-float f1"><Block x={1230} y={650} a={30} hgt={40} tone="lav" /></g>
         <g className="ht-float f2"><Queue x={1110} y={800} a={22} /></g>
       </svg>
-      <motion.pre
-        className="code-card"
-        initial={{ opacity: 0, y: 30, rotate: -4 }}
-        animate={{ opacity: 1, y: 0, rotate: -2 }}
-        transition={{ type: "spring", stiffness: 90, damping: 12, delay: 2.2 }}
-      >
-        <code>
-          <span className="c-k">const</span> <span className="c-v">sita</span> = {"{"}{"\n"}
-          {"  "}<span className="c-p">role</span>: <span className="c-s">"Senior Software Developer"</span>,{"\n"}
-          {"  "}<span className="c-p">stack</span>: [<span className="c-s">"Rails"</span>, <span className="c-s">"Node.js"</span>, <span className="c-s">"AWS"</span>],{"\n"}
-          {"  "}<span className="c-p">years</span>: {"{"} <span className="c-p">rails</span>: <span className="c-n">8</span>, <span className="c-p">node</span>: <span className="c-n">4</span>, <span className="c-p">aws</span>: <span className="c-n">3</span> {"}"},{"\n"}
-          {"}"};
-        </code>
-      </motion.pre>
+      <CodeCard />
     </div>
   );
 }
@@ -281,8 +285,8 @@ const NODES = [
   { id: "graphql", label: "GraphQL", group: "api", kind: "block", desk: [62, 52], mob: [26, 112] },
   { id: "events", label: "Event-driven · SNS/SQS", group: "arch", kind: "queue", desk: [78, 45], mob: [74, 112] },
 ];
-const EDGES = [["rails", "dist"], ["node", "dist"], ["dist", "aws"], ["aws", "docker"], ["dist", "pg"], ["dist", "redis"], ["pg", "redis"], ["dist", "graphql"], ["dist", "events"], ["events", "aws"]];
-const GROUPS = [
+export const EDGES = [["rails", "dist"], ["node", "dist"], ["dist", "aws"], ["aws", "docker"], ["dist", "pg"], ["dist", "redis"], ["pg", "redis"], ["dist", "graphql"], ["dist", "events"], ["events", "aws"]];
+export const GROUPS = [
   { id: "lang", label: "Languages", img: "/tech/topic-languages.webp", alt: "A developer desk with code, a terminal and a monitoring dashboard on three screens",
     line: "Ruby on Rails for 8+ years and Node.js for 4+, with TypeScript, NestJS, Express, Next.js and React." },
   { id: "cloud", label: "Cloud", img: "/tech/cloud-servers.webp", alt: "Isometric cloud servers and storage linked by data connections",
@@ -429,12 +433,14 @@ export function TechMap({ skills }) {
             );
           })}
         </div>
-        <div className="sg-grid">
-          {skills.map((g, i) => <SkillGraph key={g.h} group={g} index={i} img={SKILL_NODES[i]?.img} />)}
-        </div>
+        <SkillGrid skills={skills} />
       </div>
     </section>
   );
+}
+
+export function SkillGrid({ skills }) {
+  return <div className="sg-grid">{skills.map((g, i) => <SkillGraph key={g.h} group={g} index={i} img={SKILL_NODES[i]?.img} />)}</div>;
 }
 
 /* Small pictures for the six skill groups. */
